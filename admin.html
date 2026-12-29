@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin - TechHub</title><style>*{box-sizing:border-box;font-family:Arial}body{background:#0f172a;color:#fff;padding:20px}input{width:100%;padding:12px;border-radius:12px;border:0;margin:6px 0}button{width:100%;padding:12px;border-radius:12px;background:#16a34a;color:#fff;border:0;font-weight:800}.card{background:#fff;color:#000;border-radius:16px;padding:14px;margin:10px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#f1f5f9;padding:12px;border-radius:12px;text-align:center}</style></head>
+<body>
+<h2>🔐 TechHub Admin</h2>
+<div id="loginBox"><input id="adminEmail" placeholder="Admin Email"><input id="adminPass" type="password" placeholder="Admin Password"><button onclick="adminLogin()">Login as Admin</button><p id="adminMsg"></p><p style="font-size:12px;opacity:.7">Use same email you used to create Supabase account. Change password in admin-dashboard.js</p></div>
+<div id="dash" style="display:none">
+<div class="grid"><div class="stat"><b id="statSales">₦0</b><br>Total Sales</div><div class="stat"><b id="statOrders">0</b><br>Orders</div><div class="stat"><b id="statCustomers">0</b><br>Customers</div><div class="stat"><b id="statCoins">0</b><br>Coins Given</div></div>
+<div class="card"><h3>📦 Orders</h3><div id="orderList"></div></div>
+<div class="card"><h3>➕ Add Product Without Code</h3><input id="newName" placeholder="Product Name e.g iPhone 14"><input id="newPrice" type="number" placeholder="Price e.g 450000"><input id="newImg" placeholder="Image URL"><input id="newStock" type="number" placeholder="Stock e.g 5"><button onclick="addProduct()">Add Product</button></div>
+<div class="card"><h3>📦 Stock + Sales Report</h3><div id="stockList"></div></div>
+<button onclick="location.href='index.html'" style="background:#fff;color:#000">Back to Store</button>
+</div>
+<script src="admin-dashboard.js"></script>
+</body></html>
