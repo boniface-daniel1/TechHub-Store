@@ -1,12 +1,12 @@
 <!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin - TechHub</title><meta name="robots" content="noindex,nofollow">
 <style>*{box-sizing:border-box;font-family:Arial}body{background:#0f172a;color:#fff;padding:20px;margin:0}input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #e2e8f0;margin:6px 0}button{width:100%;padding:12px;border-radius:12px;background:#16a34a;color:#fff;border:0;font-weight:800;cursor:pointer}.card{background:#fff;color:#0f172a;border-radius:16px;padding:16px;margin:12px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#fff;color:#0f172a;padding:16px;border-radius:16px;text-align:center}.stat b{font-size:20px;color:#0f172a}.stat span{font-size:12px;color:#64748b;font-weight:700}</style></head>
-<body><h2>🔐 TechHub Admin</h2><p style="font-size:12px;opacity:.6">Private — Only Owner</p>
+<body><h2>TechHub Admin</h2><p style="font-size:12px;opacity:.6">Private — Only Owner</p>
 <div id="loginBox"><input id="adminEmail" placeholder="Admin Email"><input id="adminPass" type="password" placeholder="Admin Password"><button onclick="adminLogin()">Login as Admin</button><p id="adminMsg"></p></div>
 <div id="dash" style="display:none">
 <div class="grid"><div class="stat"><b id="statSales">₦0</b><br><span>Total Sales</span></div><div class="stat"><b id="statOrders">0</b><br><span>Orders</span></div><div class="stat"><b id="statCustomers">0</b><br><span>Customers</span></div><div class="stat"><b id="statCoins">0</b><br><span>Coins Given</span></div></div>
-<div class="card"><h3>📦 Orders</h3><div id="orderList"></div></div>
-<div class="card"><h3>➕ Add Product Without Code</h3><input id="newName" placeholder="Product Name e.g iPhone 14"><input id="newPrice" type="number" placeholder="Price e.g 450000"><input id="newImg" placeholder="Image URL"><input id="newStock" type="number" placeholder="Stock e.g 5"><select id="newCat"><option value="ios">iPhone</option><option value="android">Android</option><option value="laptop">Laptop</option><option value="pc">PC</option><option value="accessory">Accessory</option></select><button onclick="addProduct()">Add Product</button></div>
-<div class="card"><h3>📦 Stock + Sales Report</h3><div id="stockList"></div></div>
+<div class="card"><h3>Orders</h3><div id="orderList"></div></div>
+<div class="card"><h3>Add Product Without Code</h3><input id="newName" placeholder="Product Name e.g iPhone 14"><input id="newPrice" type="number" placeholder="Price e.g 450000"><input id="newImg" placeholder="Image URL"><input id="newStock" type="number" placeholder="Stock e.g 5"><select id="newCat"><option value="ios">iPhone</option><option value="android">Android</option><option value="laptop">Laptop</option><option value="pc">PC</option><option value="accessory">Accessory</option></select><button onclick="addProduct()">Add Product</button></div>
+<div class="card"><h3>Stock + Sales Report</h3><div id="stockList"></div></div>
 <button onclick="location.href='index.html'" style="background:#fff;color:#000">Back to Store</button>
 <button onclick="localStorage.removeItem('th_admin');location.reload()" style="background:#fee2e2;color:#000;margin-top:8px">Logout Admin</button></div>
 <script src="admin-dashboard.js"></script></body></html>
