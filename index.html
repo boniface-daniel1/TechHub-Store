@@ -3,509 +3,294 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TechHub Store Lagos - Buy iPhone, 【entity-Samsung¦canonical_name=Samsung】, Laptops, 【entity-PS5¦canonical_name=PS5】, PCs</title>
-<meta name="description" content="Buy original iPhone, 【entity-Samsung¦canonical_name=Samsung】, MacBook, 【entity-HP¦canonical_name=HP】 Laptops, Gaming PCs, 【entity-PS5¦canonical_name=PS5】, Keyboards in Lagos. Pay with Paystack, Same Day Delivery, 1 Year Warranty.">
+<title>TechHub Store - Lagos | Phones, Laptops, PCs, PS-5</title>
+<meta name="description" content="Buy original phones, laptops, PCs and consoles in Lagos. Pay with Paystack. Same day delivery.">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f4f5f7;color:#111;padding-bottom:90px}
-button{cursor:pointer}
-.flashBar{background:#d32f2f;color:#fff;text-align:center;padding:9px;font-weight:900;font-size:13px}
-header{position:sticky;top:0;background:#011c33;color:#fff;padding:14px;z-index:50}
-.top{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:22px;font-weight:900}.logo span{color:#00c853}
-.cartBtn{background:#00c853;border:0;color:#fff;padding:9px 14px;border-radius:20px;font-weight:bold}
-.search{margin-top:10px;display:flex;gap:8px}
-.search input{flex:1;padding:12px;border-radius:12px;border:0;outline:none}
-.search button{background:#ffcc00;border:0;padding:0 16px;border-radius:12px;font-weight:900}
-nav{display:flex;gap:8px;overflow-x:auto;padding:12px 10px;background:#fff;position:sticky;top:102px;z-index:40}
-nav button{white-space:nowrap;border:1px solid #ddd;background:#fff;padding:9px 16px;border-radius:20px;font-weight:bold}
-nav button.active{background:#011c33;color:#fff}
-.hero{margin:12px;border-radius:16px;background:linear-gradient(90deg,#011c33,#0a4d8c);color:#fff;padding:18px}
-.hero h1{font-size:26px;line-height:1.2}.hero p{margin:8px 0;color:#cfe8ff}
-.hero button{background:#00c853;color:#fff;border:0;padding:11px 18px;border-radius:20px;font-weight:900;margin-top:6px}
-.swipe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 12px}
-.slide{min-width:88%;scroll-snap-align:center;border-radius:16px;padding:16px;color:#fff}
-.slide button{background:#fff;border:0;padding:9px 14px;border-radius:20px;font-weight:900;margin-top:8px}
-.controls{display:flex;justify-content:space-between;align-items:center;padding:12px;gap:8px}
-.controls select{padding:9px;border-radius:10px;border:1px solid #ddd;font-weight:bold}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px}
-@media(min-width:700px){.grid{grid-template-columns:1fr 1fr 1fr 1fr}.slide{min-width:48%}}
-.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06);position:relative}
+*{margin:0;padding:0;box-sizing:border-box;font-family:-【entity-apple¦canonical_name=Apple】-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+body{background:#f6f7f9;color:#111;padding-bottom:80px}
+button{cursor:pointer;border:0}
+.topbar{background:#0f172a;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50}
+.logo{font-size:20px;font-weight:900;letter-spacing:-0.5px}.logo b{color:#22c55e}
+.cartTop{background:#22c55e;color:#fff;padding:9px 16px;border-radius:999px;font-weight:800;font-size:14px}
+.searchBar{background:#0f172a;padding:0 16px 14px;display:flex;gap:8px}
+.searchBar input{flex:1;padding:13px 14px;border-radius:12px;border:0;outline:none;font-size:15px}
+.searchBar button{background:#facc15;padding:0 18px;border-radius:12px;font-weight:900}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;background:#fff;scrollbar-width:none}
+.cats button{background:#fff;border:1px solid #e2e8f0;padding:9px 16px;border-radius:999px;font-weight:700;white-space:nowrap}
+.cats button.active{background:#0f172a;color:#fff;border-color:#0f172a}
+.hero{margin:14px 16px;background:linear-gradient(135deg,#0f172a 0%,#1e40af 100%);color:#fff;border-radius:20px;padding:22px}
+.hero small{background:#22c55e;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.5px}
+.hero h1{font-size:28px;line-height:1.15;margin:14px 0 8px}
+.hero p{color:#cbd5e1;font-size:14px;line-height:1.5}
+.hero button{background:#22c55e;color:#fff;padding:12px 20px;border-radius:999px;font-weight:900;margin-top:16px}
+.section{padding:6px 16px 10px;display:flex;justify-content:space-between;align-items:center}
+.section h2{font-size:18px}
+.section select{padding:9px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid #eef2f7}
 .card img{width:100%;height:150px;object-fit:cover;display:block}
-.cardBody{padding:10px}
-.tag{display:inline-block;background:#e8f5e9;color:#0a7a2e;font-size:11px;padding:3px 8px;border-radius:10px;font-weight:bold}
-.tag.hot{background:#ffebee;color:#d32f2f}
-.name{font-weight:bold;font-size:14px;margin:6px 0 3px;min-height:36px;line-height:1.3}
-.spec{font-size:11px;color:#666;line-height:1.4}
-.price{font-size:16px;font-weight:900;margin-top:6px}.old{font-size:11px;color:#999;text-decoration:line-through}
-.add{width:100%;background:#011c33;color:#fff;border:0;padding:10px;border-radius:10px;font-weight:900;margin-top:8px}
-.smallBtn{flex:1;padding:8px;border:1px solid #ddd;background:#fff;border-radius:8px;font-size:11px;font-weight:bold}
-.wishBtn{position:absolute;top:8px;right:8px;background:#fff;border:0;width:34px;height:34px;border-radius:50%;font-size:18px;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.cardBody{padding:12px}
+.badge{font-size:11px;font-weight:800;color:#15803d;background:#dcfce7;padding:4px 8px;border-radius:999px}
+.badge.hot{color:#b91c1c;background:#fee2e2}
+.pname{font-weight:800;font-size:14px;line-height:1.35;margin:8px 0 4px;min-height:38px}
+.pspec{font-size:12px;color:#64748b;line-height:1.4;min-height:34px}
+.stock{font-size:11px;font-weight:800;margin-top:6px;color:#15803d}
+.stock.low{color:#dc2626}
+.price{font-size:16px;font-weight:900;margin-top:6px}
+.old{font-size:12px;color:#94a3b8;text-decoration:line-through;font-weight:400}
+.addBtn{width:100%;background:#0f172a;color:#fff;padding:11px;border-radius:10px;font-weight:800;margin-top:10px}
+.addBtn:active{background:#22c55e}
+.infoCards{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 16px}
+.infoCards div{background:#fff;padding:14px;border-radius:14px;border:1px solid #eef2f7}
+.infoCards b{font-size:14px}.infoCards p{font-size:12px;color:#64748b;margin-top:4px}
+.storeBox{background:#fff;margin:14px 16px;padding:16px;border-radius:16px;border:1px solid #eef2f7;line-height:1.6;font-size:13px}
+.storeBox h3{font-size:17px;margin-bottom:6px}
 .page{display:none}.page.active{display:block}
+.bottomNav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #e2e8f0;z-index:60;padding:8px 0 10px}
+.bottomNav button{flex:1;background:none;font-size:12px;font-weight:700;color:#64748b}
+.bottomNav button.active{color:#0f172a}
+.bottomNav span{display:block;font-size:18px;margin-bottom:2px}
+.cartItem{display:flex;gap:10px;background:#fff;padding:12px;border-radius:14px;margin:10px 16px;align-items:center;border:1px solid #eef2f7}
+.cartItem img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.checkBox{background:#fff;margin:12px 16px;padding:16px;border-radius:16px;border:1px solid #eef2f7}
+.checkBox input,.checkBox select{width:100%;padding:12px;border:1px solid #e2e8f0;border-radius:10px;margin:6px 0;font-size:14px}
+.payBtn{background:#0f172a;color:#fff;width:100%;padding:15px;border-radius:12px;font-weight:900;font-size:16px;margin-top:8px}
+.waBtn{background:#25D366;color:#fff;width:100%;padding:13px;border-radius:12px;font-weight:900;margin-top:8px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:100;align-items:flex-end;justify-content:center}
 .modal.open{display:flex}
 .sheet{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;max-height:92vh;overflow:auto;padding:16px}
 .sheet img{width:100%;height:260px;object-fit:cover;border-radius:14px}
-.close{float:right;background:#eee;border:0;width:32px;height:32px;border-radius:50%;font-size:18px}
-.qty{display:flex;gap:10px;align-items:center;margin:12px 0}
-.qty button{width:34px;height:34px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:18px}
-.buyNow{background:#00c853;color:#fff;border:0;width:100%;padding:14px;border-radius:12px;font-weight:900;font-size:16px;margin-top:8px}
-.waBtn{background:#25D366;color:#fff;border:0;width:100%;padding:13px;border-radius:12px;font-weight:900;margin-top:8px}
-.bottomNav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #eee;z-index:60}
-.bottomNav button{border:0;background:none;font-size:12px;font-weight:bold;display:flex;flex-direction:column;align-items:center;gap:2px}
-.bottomNav button.active{color:#00c853}
-.badge{position:absolute;top:-4px;right:-6px;background:red;color:#fff;font-size:10px;padding:2px 6px;border-radius:10px}
-.cartItem{display:flex;gap:10px;background:#fff;padding:10px;border-radius:12px;margin:8px 12px;align-items:center}
-.cartItem img{width:70px;height:70px;object-fit:cover;border-radius:10px}
-.checkoutBox{background:#fff;margin:12px;padding:14px;border-radius:14px}
-.checkoutBox input,.checkoutBox select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0}
-.payBtn{background:#011c33;color:#fff;border:0;width:100%;padding:15px;border-radius:12px;font-weight:900;font-size:16px}
-.reviewBox{background:#fff8e1;padding:10px;border-radius:12px;margin:10px 0;font-size:13px;line-height:1.5}
-.chatBubble{position:fixed;bottom:90px;right:14px;background:#25D366;color:#fff;width:58px;height:58px;border-radius:50%;border:0;font-size:28px;z-index:99}
-.tradeBtn{background:#ff6f00;color:#fff;border:0;padding:11px 16px;border-radius:20px;font-weight:900}
-.budgetRow{display:flex;gap:8px;padding:0 12px;margin-top:10px;flex-wrap:wrap}
-.budgetRow button{flex:1;padding:9px;border:1px solid #ddd;background:#fff;border-radius:20px;font-weight:bold;min-width:110px}
-.budgetRow button.active{background:#011c33;color:#fff}
-.footer{text-align:center;color:#777;font-size:12px;padding:20px;line-height:1.6}
+.close{float:right;background:#f1f5f9;width:32px;height:32px;border-radius:50%;font-size:16px}
+.footer{text-align:center;color:#94a3b8;font-size:12px;padding:20px;line-height:1.6}
 </style>
 <script src="https://js.paystack.co/v1/inline.js"></script>
 </head>
 <body>
 
-<div class="flashBar">FLASH SALE ENDS IN <span id="flashTimer">02:59:59</span> — Prices will increase soon!</div>
-<button class="chatBubble" onclick="openWhatsApp('Hello TechHub! I have a question about a product')">💬</button>
+<div class="topbar"><div class="logo">Tech<b>Hub</b> Store</div><button class="cartTop" onclick="showPage('cart')">Cart (<span id="cartCount">0</span>)</button></div>
+<div class="searchBar"><input id="searchInput" placeholder="Search iPhone, 【entity-Samsung¦canonical_name=Samsung】, Laptop..." oninput="render()"><button onclick="render()">Search</button></div>
 
-<header><div class="top"><div class="logo">Tech<span>Hub</span> Store - Lagos</div><button class="cartBtn" onclick="showPage('cart')">Cart (<span id="cartCount">0</span>)</button></div>
-<div class="search"><input id="searchInput" placeholder="Search iPhone, Samsung, PS5, Laptop..." oninput="render()"><button onclick="render()">Search</button></div></header>
-
-<nav id="catNav">
+<div class="cats" id="catNav">
 <button class="active" onclick="setCat('All',this)">All</button>
 <button onclick="setCat('Android',this)">Android</button>
 <button onclick="setCat('iOS',this)">iOS</button>
 <button onclick="setCat('Laptops',this)">Laptops</button>
 <button onclick="setCat('Keyboards',this)">Keyboards</button>
 <button onclick="setCat('PCs',this)">PCs</button>
-<button onclick="setCat('【entity-PlayStation¦canonical_name=PlayStation】',this)">【entity-PlayStation¦canonical_name=PlayStation】</button>
+<button onclick="setCat('Consoles',this)">Consoles</button>
 <button onclick="setCat('Gadgets',this)">Gadgets</button>
-</nav>
+</div>
 
 <div id="page-home" class="page active">
-<div class="hero"><p style="font-size:12px;background:#00c853;display:inline-block;padding:4px 10px;border-radius:20px">FREE DELIVERY IN LAGOS TODAY</p><h1>Phones, Laptops and 【entity-PS5¦canonical_name=PS5】 — Best Price!</h1><p>Pay with Paystack • Cash on Delivery • 1 Year Warranty</p><button onclick="showPage('shop')">Shop Now</button></div>
-<div style="padding:4px 12px"><b>Top Deals — Swipe</b></div><div class="swipe" id="swipeBox"></div>
-<div style="padding:12px 12px 0"><b>Shop by Budget</b></div>
-<div class="budgetRow"><button onclick="setBudget(0,500000,this)">Under N500k</button><button onclick="setBudget(500000,1000000,this)">N500k - N1M</button><button onclick="setBudget(1000000,99999999,this)">Above N1M</button><button onclick="setBudget(0,99999999,this)">All Prices</button></div>
-<div style="display:flex;gap:10px;padding:12px"><button class="tradeBtn" style="flex:1" onclick="openTrade()">Trade-In Old Phone</button><button class="tradeBtn" style="flex:1;background:#011c33" onclick="showWishlist()">Wishlist (<span id="wishCount">0</span>)</button></div>
-<div id="recentBox" style="padding:0 12px"></div><div id="wishBox" style="padding:0 12px"></div>
+<div class="hero"><small>FREE DELIVERY IN LAGOS TODAY</small><h1>Phones, Laptops<br>and Consoles.<br>Best Price in Lagos.</h1><p>Original sealed products. Pay with Paystack. 1 Year Warranty. Cash on Delivery available.</p><button onclick="showPage('shop')">Shop Now</button></div>
 
-<div style="padding:12px"><h3>Bundle Deals — Save More</h3></div>
-<div class="swipe">
-<div class="slide" style="background:linear-gradient(90deg,#011c33,#0a4d8c)"><p>BUNDLE 1 — SAVE N50,000</p><h3>iPhone 15 + AirPods Pro 2</h3><p>N1,400,000</p><button onclick="addBundle('iPhone 15 + AirPods Pro 2 Bundle',1400000)">Add Bundle to Cart</button></div>
-<div class="slide" style="background:linear-gradient(90deg,#4a148c,#ff6f00)"><p>BUNDLE 2 — SAVE N100,000</p><h3>【entity-PS5¦canonical_name=PS5】 Slim + 2 Pads + FC 26</h3><p>N1,100,000</p><button onclick="addBundle('【entity-PS5 Slim¦canonical_name=PS5】 + 2 Pads + FC 26 Bundle',1100000)">Add Bundle to Cart</button></div>
-<div class="slide" style="background:linear-gradient(90deg,#0a7a2e,#00c853)"><p>BUNDLE 3 — SAVE N40,000</p><h3>【entity-Samsung¦canonical_name=Samsung】 S24 Ultra + Watch 7</h3><p>N2,150,000</p><button onclick="addBundle('【entity-Samsung¦canonical_name=Samsung】 S24 Ultra + Watch 7 Bundle',2150000)">Add Bundle to Cart</button></div>
-</div>
-
-<div style="display:flex;gap:10px;padding:12px">
-<button onclick="showCompare()" style="flex:1;background:#fff;border:1px solid #ddd;padding:12px;border-radius:12px;font-weight:900">Compare (<span id="compareCount">0</span>)</button>
-<button onclick="showAccount()" style="flex:1;background:#011c33;color:#fff;border:0;padding:12px;border-radius:12px;font-weight:900">My Account</button>
-<button onclick="showRefer()" style="flex:1;background:#ffcc00;border:0;padding:12px;border-radius:12px;font-weight:900">Refer and Earn Coins</button>
-</div>
-<div id="compareBox" style="padding:0 12px"></div><div id="accountBox" style="padding:0 12px"></div><div id="referBox" style="padding:0 12px"></div>
-
-<div class="controls"><b id="countLabel">All Products</b><select id="sortSelect" onchange="render()"><option value="high">Price: High to Low</option><option value="low">Price: Low to High</option><option value="name">Name A-Z</option></select></div>
+<div class="section"><h2>All Products</h2><select id="sortSelect" onchange="render()"><option value="high">Price: High to Low</option><option value="low">Price: Low to High</option><option value="name">Name A-Z</option></select></div>
 <div class="grid" id="grid"></div>
 
-<div style="background:#fff;margin:12px;padding:16px;border-radius:14px"><h3>Phone and Laptop Repair — 1 Hour Service</h3><p style="font-size:13px;color:#666;margin:6px 0">Cracked screen? Battery weak? We fix it same day at Computer Village.</p>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
-<div style="background:#f4f5f7;padding:12px;border-radius:12px"><b>Screen Replacement</b><p>From N35,000 • 1hr</p><button onclick="bookRepair('Screen Replacement')" style="background:#011c33;color:#fff;border:0;padding:8px 12px;border-radius:10px;font-weight:900;margin-top:6px">Book Repair</button></div>
-<div style="background:#f4f5f7;padding:12px;border-radius:12px"><b>Battery Replacement</b><p>From N25,000 • 30mins</p><button onclick="bookRepair('Battery Replacement')" style="background:#011c33;color:#fff;border:0;padding:8px 12px;border-radius:10px;font-weight:900;margin-top:6px">Book Repair</button></div>
-<div style="background:#f4f5f7;padding:12px;border-radius:12px"><b>Laptop Repair</b><p>From N40,000 • Same Day</p><button onclick="bookRepair('Laptop Repair')" style="background:#011c33;color:#fff;border:0;padding:8px 12px;border-radius:10px;font-weight:900;margin-top:6px">Book Repair</button></div>
-<div style="background:#f4f5f7;padding:12px;border-radius:12px"><b>Water Damage</b><p>From N30,000 • Free Check</p><button onclick="bookRepair('Water Damage')" style="background:#011c33;color:#fff;border:0;padding:8px 12px;border-radius:10px;font-weight:900;margin-top:6px">Book Repair</button></div>
-</div></div>
-
-<div style="background:linear-gradient(90deg,#011c33,#0a4d8c);color:#fff;margin:12px;padding:16px;border-radius:14px"><h3>Business / Bulk Orders — Wholesale Price</h3><p style="font-size:13px;color:#cfe8ff;margin:6px 0">Buying 10+ phones or laptops for your company, school, church or reselling? Get wholesale price.</p><button onclick="bulkOrder()" style="background:#ffcc00;border:0;padding:12px 18px;border-radius:20px;font-weight:900">Request Wholesale Quote</button></div>
-
-<div style="background:#fff;margin:12px;padding:16px;border-radius:14px"><h3>Frequently Asked Questions</h3><p style="font-size:13px;line-height:1.7;margin-top:8px"><b>Are your products original?</b><br>Yes. All products are brand new, sealed, with receipt and 1 year warranty.<br><br><b>How long does delivery take?</b><br>Lagos: 2-4 hours. Abuja / Port Harcourt: 24 hours. Other states: 2-3 days.<br><br><b>Can I pay on delivery?</b><br>Yes, for Lagos only. Or pay securely online with Paystack (Card, Transfer, USSD).<br><br><b>What is your warranty / return policy?</b><br>1 Year Warranty. 7 Days Return if product has any fault.<br><br><b>Do you accept trade-in?</b><br>Yes. Tap Trade-In button, send us your old phone, we will give you a discount.</p></div>
-
-<div style="background:#fff;margin:12px;padding:16px;border-radius:14px"><h3>Visit Our Store</h3><p style="font-size:13px;line-height:1.7;margin-top:6px"><b>TechHub Store</b><br>Computer Village, Ikeja, Lagos, Nigeria<br><b>Open:</b> Mon - Sat: 9:00 AM - 7:00 PM<br>Sun: 12:00 PM - 5:00 PM<br><b>Phone / WhatsApp:</b> +234 812 611 0125<br><b>Email:</b> hello@techhubstore.com</p><button onclick="window.open('https://maps.google.com/?q=Computer+Village+Ikeja+Lagos')" style="background:#011c33;color:#fff;border:0;padding:11px 16px;border-radius:20px;font-weight:900;margin-top:8px">Open in Google Maps</button></div>
-
-<div style="background:#011c33;color:#fff;padding:18px;text-align:center;border-radius:14px;margin:12px"><h3>Follow Us</h3><p style="margin:10px 0"><a href="https://instagram.com/techhub.lagos" style="color:#fff;background:#E1306C;padding:9px 14px;border-radius:20px;display:inline-block;margin:4px">Instagram</a><a href="https://tiktok.com/@techhub.lagos" style="color:#fff;background:#000;padding:9px 14px;border-radius:20px;display:inline-block;margin:4px">TikTok</a><a href="https://wa.me/2348126110125" style="color:#fff;background:#25D366;padding:9px 14px;border-radius:20px;display:inline-block;margin:4px">【entity-WhatsApp¦canonical_name=WhatsApp】</a><a href="https://facebook.com/techhub.lagos" style="color:#fff;background:#1877F2;padding:9px 14px;border-radius:20px;display:inline-block;margin:4px">Facebook</a></p></div>
+<div class="infoCards">
+<div><b>Same Day Delivery</b><p>Lagos delivery in 2-4 hours</p></div>
+<div><b>1 Year Warranty</b><p>All phones and laptops</p></div>
+<div><b>Paystack Secure</b><p>Card, Transfer, USSD</p></div>
+<div><b>7 Days Return</b><p>Easy return if faulty</p></div>
 </div>
 
-<div id="page-shop" class="page"><div class="controls"><b>Shop All</b><select id="sortSelect2" onchange="document.getElementById('sortSelect').value=this.value;render();showPage('home')"><option value="high">High to Low</option><option value="low">Low to High</option></select></div><div id="shopGrid" class="grid"></div></div>
-
-<div id="page-cart" class="page">
-<h2 style="padding:14px">Your Cart</h2><div id="cartList"></div>
-<div class="checkoutBox"><h3>Delivery Calculator</h3><select id="deliveryArea" onchange="calcDelivery()"><option value="3000">Lekki / Ikeja / Yaba - N3,000 (2-4 hrs)</option><option value="4000">Surulere / Festac / Ajah - N4,000 (Same Day)</option><option value="5000">Abuja / Port Harcourt - N5,000 (24 hrs)</option><option value="8000">Other States - N8,000 (2-3 days)</option><option value="0">Pickup - Computer Village, Ikeja - FREE</option></select><p id="deliveryText" style="font-weight:bold;margin-top:8px">Delivery: N3,000</p></div>
-<div class="checkoutBox"><h3>Checkout</h3><input id="custName" placeholder="Your Full Name"><input id="custEmail" placeholder="Email for receipt"><input id="custPhone" placeholder="Phone / WhatsApp"><input id="custAddr" placeholder="Delivery Address - Lagos"><p id="totalText" style="font-weight:900;font-size:18px;margin:10px 0">Total: N0</p><button class="payBtn" onclick="checkoutPaystack()">Pay Securely with Paystack</button><button class="waBtn" onclick="orderWhatsApp()">Order via WhatsApp</button><p style="font-size:12px;color:#666;margin-top:8px">Or pay on delivery. We will confirm on WhatsApp.</p></div>
-<div style="text-align:center;padding:10px;background:#fff;border-radius:12px;margin:12px"><p style="font-size:12px;color:#666">100% Secured by Paystack</p><p style="font-size:16px;margin:6px 0">Visa • Mastercard • Verve • Transfer • USSD</p><p style="font-size:11px;color:#0a7a2e">1 Year Warranty • 7 Days Return • Original Sealed</p></div>
+<div class="storeBox"><h3>Visit Our Store</h3>TechHub Store<br>Computer Village, Ikeja, Lagos, Nigeria<br><b>Open:</b> Mon - Sat: 9:00 AM - 7:00 PM | Sun: 12:00 PM - 5:00 PM<br><b>【entity-WhatsApp¦canonical_name=WhatsApp】:</b> +234 812 611 0125<br><button onclick="window.open('https://wa.me/2348126110125?text=Hello TechHub! I have a question')" style="background:#25D366;color:#fff;padding:11px 16px;border-radius:999px;font-weight:900;margin-top:10px">Chat on 【entity-WhatsApp¦canonical_name=WhatsApp】</button></div>
 </div>
 
-<div id="page-orders" class="page"><h2 style="padding:14px">Track Order</h2><div style="background:#fff;margin:12px;padding:16px;border-radius:14px"><b>Enter your Order Reference:</b><input id="trackInput" placeholder="Example: TH-123456" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:8px 0"><button class="payBtn" onclick="trackOrderBetter()">Track Order</button><p style="font-size:13px;color:#666;margin-top:10px">Status: Processing - Out for Delivery - Delivered<br>Average: Lagos 2-4 hrs, Abuja 24 hrs, Nationwide 2-3 days</p></div></div>
+<div id="page-shop" class="page"><div class="section"><h2>Shop All</h2></div><div class="grid" id="shopGrid"></div></div>
+
+<div id="page-cart" class="page"><h2 style="padding:14px 16px">Your Cart</h2><div id="cartList"></div>
+<div class="checkBox"><h3>Delivery</h3><select id="deliveryArea" onchange="updateCartUI()"><option value="3000">Lekki / Ikeja / Yaba - N3,000 (2-4 hrs)</option><option value="4000">Surulere / Festac / Ajah - N4,000 (Same Day)</option><option value="5000">Abuja / Port Harcourt - N5,000 (24 hrs)</option><option value="8000">Other States - N8,000 (2-3 days)</option><option value="0">Pickup - Computer Village - FREE</option></select><p id="deliveryText" style="font-weight:800;margin-top:6px">Delivery: N3,000</p></div>
+<div class="checkBox"><h3>Checkout</h3><input id="custName" placeholder="Your Full Name"><input id="custEmail" placeholder="Email for receipt"><input id="custPhone" placeholder="Phone / WhatsApp"><input id="custAddr" placeholder="Delivery Address"><p id="totalText" style="font-weight:900;font-size:18px;margin:10px 0">Total: N0</p><button class="payBtn" onclick="checkoutPaystack()">Pay Securely with Paystack</button><button class="waBtn" onclick="orderWhatsApp()">Order via WhatsApp</button><p style="font-size:12px;color:#64748b;margin-top:8px;text-align:center">Secured by Paystack • 【entity-Visa¦canonical_name=Visa】 • 【entity-Mastercard¦canonical_name=Mastercard】 • Verve • Transfer</p></div>
+</div>
+
+<div id="page-orders" class="page"><h2 style="padding:14px 16px">Track Order</h2><div class="checkBox"><b>Enter Order Reference</b><input id="trackInput" placeholder="Example: TH-123456"><button class="payBtn" onclick="trackOrder()">Track Order</button><p style="font-size:13px;color:#64748b;margin-top:10px">Status: Processing - Out for Delivery - Delivered</p></div></div>
 
 <div class="footer">TechHub Store — Computer Village, Ikeja, Lagos<br>WhatsApp: +234 812 611 0125 • Instagram: @techhub.lagos<br>© 2026 TechHub. All prices in Naira.</div>
 
-<div class="modal" id="modal" onclick="if(event.target==this)closeModal()"><div class="sheet"><button class="close" onclick="closeModal()">X</button><img id="mImg"><h2 id="mName" style="margin:10px 0 4px"></h2><p id="mSpec" style="color:#666;font-size:13px;line-height:1.5"></p><p style="margin:10px 0"><span id="mPrice" style="font-size:22px;font-weight:900"></span> <span id="mOld" style="color:#999;text-decoration:line-through"></span> <span style="background:#ffebee;color:#d32f2f;padding:3px 8px;border-radius:10px;font-size:12px;font-weight:bold" id="mSave"></span></p><div class="reviewBox"><b>4.9 / 5 — <span id="reviewCount">128</span> verified buyers</b><br><span id="reviewText">Original, sealed, fast delivery.</span><br><span style="font-size:11px;color:#666">Verified Purchase • Paystack Secured</span></div><div class="qty"><button onclick="changeQty(-1)">-</button><b id="mQty">1</b><button onclick="changeQty(1)">+</button><span style="font-size:12px;color:#666">In Stock • Free Delivery Lagos</span></div><button class="buyNow" onclick="addToCartFromModal()">Add to Cart</button><button class="waBtn" onclick="buyWhatsApp()">Buy Now on 【entity-WhatsApp¦canonical_name=WhatsApp】</button><button onclick="notifyMe(currentProduct.id)" style="width:100%;background:#fff;border:1px solid #ddd;padding:12px;border-radius:12px;font-weight:900;margin-top:8px">Notify Me When Back In Stock</button></div></div>
+<div class="modal" id="modal" onclick="if(event.target==this)closeModal()"><div class="sheet"><button class="close" onclick="closeModal()">X</button><img id="mImg"><h2 id="mName" style="margin:10px 0 4px"></h2><p id="mSpec" style="color:#64748b;font-size:13px;line-height:1.5"></p><p style="margin:10px 0"><span id="mPrice" style="font-size:22px;font-weight:900"></span> <span id="mOld" style="color:#94a3b8;text-decoration:line-through"></span></p><div style="background:#fffbeb;padding:10px;border-radius:12px;font-size:13px;line-height:1.5"><b>4.9 / 5 — <span id="reviewCount">128</span> verified buyers</b><br><span id="reviewText"></span></div><div style="display:flex;gap:10px;align-items:center;margin:12px 0"><button onclick="changeQty(-1)" style="width:36px;height:36px;border-radius:50%;border:1px solid #e2e8f0;background:#fff;font-size:18px">-</button><b id="mQty">1</b><button onclick="changeQty(1)" style="width:36px;height:36px;border-radius:50%;border:1px solid #e2e8f0;background:#fff;font-size:18px">+</button><span style="font-size:12px;color:#64748b">In Stock • Free Delivery Lagos</span></div><button style="background:#22c55e;color:#fff;width:100%;padding:14px;border-radius:12px;font-weight:900;font-size:16px" onclick="addToCartFromModal()">Add to Cart</button><button class="waBtn" onclick="buyWhatsApp()">Buy Now on WhatsApp</button></div></div>
 
 <div class="bottomNav">
-<button class="active" id="navHome" onclick="showPage('home',this)">Home</button>
-<button id="navShop" onclick="showPage('shop',this)">Shop</button>
-<button id="navCart" onclick="showPage('cart',this)" style="position:relative">Cart <span class="badge" id="cartBadge">0</span></button>
-<button id="navOrders" onclick="showPage('orders',this)">Orders</button>
-<button onclick="openWhatsApp('Hello TechHub! I have a question')">Chat</button>
+<button class="active" onclick="showPage('home',this)"><span>🏠</span>Home</button>
+<button onclick="showPage('shop',this)"><span>🛍️</span>Shop</button>
+<button onclick="showPage('cart',this)"><span>🛒</span>Cart (<span id="cartBadge">0</span>)</button>
+<button onclick="showPage('orders',this)"><span>📦</span>Orders</button>
+<button onclick="window.open('https://wa.me/2348126110125?text=Hello TechHub! I have a question')"><span>💬</span>Chat</button>
 </div>
 
-<div id="aiChatBox" style="display:none;position:fixed;bottom:160px;right:14px;width:300px;max-width:88vw;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:100;overflow:hidden">
-<div style="background:#011c33;color:#fff;padding:12px;font-weight:900;display:flex;justify-content:space-between">TechHub Assistant <span onclick="document.getElementById('aiChatBox').style.display='none'" style="cursor:pointer">X</span></div>
-<div id="aiMessages" style="padding:12px;height:220px;overflow:auto;font-size:13px;line-height:1.5"><div style="background:#f0f0f0;padding:8px 10px;border-radius:12px">Hello! I am TechHub Assistant. Ask me: Price of iPhone 15? Delivery time to Lekki? PS5 in stock?</div></div>
-<div style="display:flex;padding:8px;gap:6px"><input id="aiInput" placeholder="Ask price, delivery..." style="flex:1;padding:10px;border:1px solid #ddd;border-radius:10px"><button onclick="askAI()" style="background:#00c853;color:#fff;border:0;padding:0 14px;border-radius:10px;font-weight:900">Send</button></div></div>
-<button onclick="document.getElementById('aiChatBox').style.display='block'" style="position:fixed;bottom:160px;right:14px;background:#011c33;color:#fff;border:0;width:52px;height:52px;border-radius:50%;font-size:22px;z-index:99">AI</button>
-
 <script>
-var PAYSTACK_PUBLIC_KEY='pk_live_ff5b5e79827a3536ac7389d5152ef4feb52ece69';
-var 【entity-WHATSAPP¦canonical_name=WhatsApp】='2348126110125';
-var products=[
-{id:1,cat:'Android',name:'【entity-Samsung¦canonical_name=Samsung】 Galaxy S24 Ultra 5G',spec:'12GB RAM • 512GB • 200MP Camera • S-Pen • 5000mAh',price:1850000,old:2100000,img:'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600',hot:true},
-{id:2,cat:'Android',name:'【entity-Samsung¦canonical_name=Samsung】 Galaxy Z Fold 6',spec:'12GB • 512GB • Foldable • 50MP',price:1950000,old:2200000,img:'https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600'},
-{id:3,cat:'Android',name:'Google Pixel 9 Pro XL',spec:'16GB • 512GB • AI Camera • 5060mAh',price:1450000,old:1600000,img:'https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600'},
-{id:4,cat:'Android',name:'【entity-Xiaomi¦canonical_name=Xiaomi】 14 Pro',spec:'12GB • 512GB • 【entity-Leica¦canonical_name=Leica】 Camera • 120W Fast Charge',price:980000,old:1100000,img:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600'},
-{id:5,cat:'Android',name:'【entity-Tecno¦canonical_name=Tecno】 Camon 30 Premier',spec:'12GB • 512GB • 70W Charge',price:485000,old:540000,img:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600'},
-{id:6,cat:'Android',name:'Infinix Note 40 Pro',spec:'12GB • 256GB • 108MP • 70W',price:385000,old:420000,img:'https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=600'},
-{id:7,cat:'iOS',name:'iPhone 16 Pro Max',spec:'8GB • 1TB • Titanium • A18 Pro • 48MP',price:2350000,old:2600000,img:'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600',hot:true},
-{id:8,cat:'iOS',name:'iPhone 16 Pro',spec:'8GB • 512GB • Titanium • A18 Pro',price:1950000,old:2150000,img:'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600'},
-{id:9,cat:'iOS',name:'iPhone 15 Pro Max',spec:'8GB • 512GB • A17 Pro • 48MP',price:1780000,old:1950000,img:'https://images.unsplash.com/photo-1591337676887-a217a6970a8a?w=600'},
-{id:10,cat:'iOS',name:'iPhone 15',spec:'6GB • 256GB • A16 • Dynamic Island',price:1150000,old:1280000,img:'https://images.unsplash.com/photo-1591337676887-a217a6970a8a?w=600'},
-{id:11,cat:'iOS',name:'iPhone 13',spec:'4GB • 128GB • A15 • Dual Camera',price:650000,old:720000,img:'https://images.unsplash.com/photo-1591337676887-a217a6970a8a?w=600'},
-{id:12,cat:'iOS',name:'iPhone 12',spec:'4GB • 128GB • A14 • Face ID',price:480000,old:540000,img:'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=600'},
+var PAYSTACK_KEY = 'pk_live_ff5b5e79827a3536ac7389d5152ef4feb52ece69';
+var WA = '2348126110125';
+var products = [
+{id:1,cat:'Android',name:'【entity-Samsung¦canonical_name=Samsung】 Galaxy S24 Ultra 5G',spec:'12GB RAM • 512GB • 200MP Camera • S-Pen',price:1850000,old:2100000,img:'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600',hot:true},
+{id:2,cat:'Android',name:'【entity-Samsung¦canonical_name=Samsung】 Galaxy Z Fold 6',spec:'12GB • 512GB • Foldable',price:1950000,old:2200000,img:'https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600'},
+{id:3,cat:'Android',name:'Google Pixel 9 Pro XL',spec:'16GB • 512GB • AI Camera',price:1450000,old:1600000,img:'https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600'},
+{id:4,cat:'Android',name:'Xiaomi 14 Pro',spec:'12GB • 512GB • Leica Camera',price:980000,old:1100000,img:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600'},
+{id:5,cat:'Android',name:'Tecno Camon 30 Premier',spec:'12GB • 512GB • 70W Charge',price:485000,old:540000,img:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600'},
+{id:6,cat:'Android',name:'Infinix Note 40 Pro',spec:'12GB • 256GB • 108MP',price:385000,old:420000,img:'https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=600'},
+{id:7,cat:'iOS',name:'iPhone 16 Pro Max',spec:'8GB • 1TB • Titanium • A18 Pro',price:2350000,old:2600000,img:'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600',hot:true},
+{id:8,cat:'iOS',name:'iPhone 16 Pro',spec:'8GB • 512GB • Titanium',price:1950000,old:2150000,img:'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600'},
+{id:9,cat:'iOS',name:'iPhone 15 Pro Max',spec:'8GB • 512GB • A17 Pro',price:1780000,old:1950000,img:'https://images.unsplash.com/photo-1591337676887-a217a6970a8a?w=600'},
+{id:10,cat:'iOS',name:'iPhone 15',spec:'6GB • 256GB • A16',price:1150000,old:1280000,img:'https://images.unsplash.com/photo-1591337676887-a217a6970a8a?w=600'},
+{id:11,cat:'iOS',name:'iPhone 13',spec:'4GB • 128GB • A15',price:650000,old:720000,img:'https://images.unsplash.com/photo-1591337676887-a217a6970a8a?w=600'},
+{id:12,cat:'iOS',name:'iPhone 12',spec:'4GB • 128GB • A14',price:480000,old:540000,img:'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=600'},
 {id:13,cat:'Laptops',name:'MacBook Pro 14 M4 Pro',spec:'24GB • 1TB SSD • M4 Pro',price:2850000,old:3100000,img:'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600',hot:true},
 {id:14,cat:'Laptops',name:'MacBook Air 15 M3',spec:'16GB • 512GB SSD • M3',price:1950000,old:2150000,img:'https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=600'},
-{id:15,cat:'Laptops',name:'【entity-HP¦canonical_name=HP】 Spectre x360 14',spec:'16GB • 1TB SSD • Intel i7 • Touch',price:1650000,old:1800000,img:'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600'},
-{id:16,cat:'Laptops',name:'【entity-Dell¦canonical_name=Dell】 XPS 15',spec:'32GB • 1TB SSD • RTX 4060 • i9',price:2250000,old:2450000,img:'https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?w=600'},
-{id:17,cat:'Laptops',name:'【entity-Lenovo¦canonical_name=Lenovo】 ThinkPad X1 Carbon',spec:'16GB • 512GB SSD • i7',price:1350000,old:1500000,img:'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600'},
-{id:18,cat:'Laptops',name:'【entity-HP¦canonical_name=HP】 Pavilion 15 Student',spec:'8GB • 512GB SSD • Ryzen 5',price:680000,old:750000,img:'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600'},
-{id:19,cat:'Keyboards',name:'【entity-Logitech¦canonical_name=Logitech】 MX Keys S',spec:'Wireless • Backlit • USB-C',price:185000,old:210000,img:'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600'},
-{id:20,cat:'Keyboards',name:'【entity-Keychron¦canonical_name=Keychron】 K8 Pro RGB',spec:'Mechanical • Hot-Swap • Wireless',price:165000,old:190000,img:'https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?w=600'},
-{id:21,cat:'Keyboards',name:'Razer BlackWidow V4',spec:'Mechanical • RGB • Gaming',price:145000,old:170000,img:'https://images.unsplash.com/photo-1601445638532-3c6f6c3aa1d6?w=600'},
-{id:22,cat:'Keyboards',name:'【entity-Apple¦canonical_name=Apple】 Magic Keyboard',spec:'For iPad / Mac • Wireless',price:155000,old:180000,img:'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600'},
-{id:23,cat:'PCs',name:'Gaming PC - RTX 4070',spec:'i7 14th • 32GB • 1TB NVMe • RTX 4070',price:2850000,old:3100000,img:'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=600',hot:true},
-{id:24,cat:'PCs',name:'Gaming PC - RTX 4060',spec:'Ryzen 7 • 16GB • 1TB • RTX 4060',price:1950000,old:2150000,img:'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=600'},
-{id:25,cat:'PCs',name:'Office PC - i5 Complete Set',spec:'i5 • 16GB • 512GB • 24 inch Monitor',price:780000,old:850000,img:'https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=600'},
-{id:26,cat:'PCs',name:'【entity-Apple¦canonical_name=Apple】 iMac 24 M3',spec:'16GB • 512GB • M3 • 4.5K Retina',price:2350000,old:2550000,img:'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=600'},
-{id:27,cat:'【entity-PlayStation¦canonical_name=PlayStation】',name:'【entity-PlayStation¦canonical_name=PlayStation】 5 Slim Disc',spec:'1TB • Disc Edition • 2 Controllers',price:985000,old:1100000,img:'https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=600',hot:true},
-{id:28,cat:'【entity-PlayStation¦canonical_name=PlayStation】',name:'【entity-PlayStation¦canonical_name=PlayStation】 5 Pro',spec:'2TB • 4K Pro • Ray Tracing',price:1350000,old:1500000,img:'https://images.unsplash.com/photo-1622297845775-5ff3fef71d13?w=600'},
-{id:29,cat:'【entity-PlayStation¦canonical_name=PlayStation】',name:'【entity-PS5¦canonical_name=PS5】 DualSense Controller',spec:'Wireless • Haptic • Extra Controller',price:95000,old:115000,img:'https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=600'},
-{id:30,cat:'【entity-PlayStation¦canonical_name=PlayStation】',name:'【entity-PS5¦canonical_name=PS5】 + EA FC 26 Bundle',spec:'【entity-PS5 Slim¦canonical_name=PS5】 + FC 26 + Extra Pad',price:1085000,old:1200000,img:'https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=600'},
-{id:31,cat:'Gadgets',name:'AirPods Pro 2',spec:'USB-C • Noise Cancelling • MagSafe',price:285000,old:320000,img:'https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?w=600'},
-{id:32,cat:'Gadgets',name:'【entity-Apple¦canonical_name=Apple】 Watch Series 10',spec:'46mm • GPS • Always-On • ECG',price:650000,old:720000,img:'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=600'},
-{id:33,cat:'Gadgets',name:'【entity-Samsung¦canonical_name=Samsung】 Galaxy Watch 7',spec:'44mm • LTE • Health • Wear OS',price:380000,old:420000,img:'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=600'},
-{id:34,cat:'Gadgets',name:'JBL Tune 770NC Headphones',spec:'Wireless • ANC • 70hr Battery',price:125000,old:150000,img:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600'},
-{id:35,cat:'Gadgets',name:'Anker 20000mAh Power Bank',spec:'Fast Charge • 2 USB + Type-C',price:65000,old:80000,img:'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=600'},
-{id:36,cat:'Gadgets',name:'DJI Mini 4 Pro Drone',spec:'4K • 34min Flight',price:1450000,old:1600000,img:'https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=600'}
+{id:15,cat:'Laptops',name:'HP Spectre x360 14',spec:'16GB • 1TB SSD • Intel i7',price:1650000,old:1800000,img:'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600'},
+{id:16,cat:'Laptops',name:'Dell XPS 15',spec:'32GB • 1TB SSD • RTX 4060',price:2250000,old:2450000,img:'https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?w=600'},
+{id:17,cat:'Laptops',name:'HP Pavilion 15 Student',spec:'8GB • 512GB SSD • Ryzen 5',price:680000,old:750000,img:'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600'},
+{id:18,cat:'Keyboards',name:'Logitech MX Keys S',spec:'Wireless • Backlit • USB-C',price:185000,old:210000,img:'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600'},
+{id:19,cat:'Keyboards',name:'Keychron K8 Pro RGB',spec:'Mechanical • Hot-Swap',price:165000,old:190000,img:'https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?w=600'},
+{id:20,cat:'Keyboards',name:'Razer BlackWidow V4',spec:'Mechanical • RGB • Gaming',price:145000,old:170000,img:'https://images.unsplash.com/photo-1601445638532-3c6f6c3aa1d6?w=600'},
+{id:21,cat:'PCs',name:'Gaming PC - RTX 4070',spec:'i7 14th • 32GB • 1TB • RTX 4070',price:2850000,old:3100000,img:'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=600',hot:true},
+{id:22,cat:'PCs',name:'Gaming PC - RTX 4060',spec:'Ryzen 7 • 16GB • 1TB',price:1950000,old:2150000,img:'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=600'},
+{id:23,cat:'PCs',name:'Office PC - i5 Complete Set',spec:'i5 • 16GB • 512GB • 24 inch Monitor',price:780000,old:850000,img:'https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=600'},
+{id:24,cat:'Consoles',name:'PlayStation 5 Slim Disc',spec:'1TB • Disc Edition • 2 Controllers',price:985000,old:1100000,img:'https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=600',hot:true},
+{id:25,cat:'Consoles',name:'PlayStation 5 Pro',spec:'2TB • 4K Pro',price:1350000,old:1500000,img:'https://images.unsplash.com/photo-1622297845775-5ff3fef71d13?w=600'},
+{id:26,cat:'Consoles',name:'PS5 DualSense Controller',spec:'Wireless • Haptic',price:95000,old:115000,img:'https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=600'},
+{id:27,cat:'Gadgets',name:'AirPods Pro 2',spec:'USB-C • Noise Cancelling',price:285000,old:320000,img:'https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?w=600'},
+{id:28,cat:'Gadgets',name:'Apple Watch Series 10',spec:'46mm • GPS • ECG',price:650000,old:720000,img:'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=600'},
+{id:29,cat:'Gadgets',name:'Anker 20000mAh Power Bank',spec:'Fast Charge • USB-C',price:65000,old:80000,img:'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=600'}
 ];
-var currentCat='All';
-var cart=[];
-try{cart=JSON.parse(localStorage.getItem('techhub_cart')||'[]');}catch(e){cart=[];}
-var wishlist=[];
-try{wishlist=JSON.parse(localStorage.getItem('techhub_wish')||'[]');}catch(e){wishlist=[];}
-var recent=[];
-try{recent=JSON.parse(localStorage.getItem('techhub_recent')||'[]');}catch(e){recent=[];}
-var currentProduct=null, currentQty=1, budgetMin=0, budgetMax=99999999, compareList=[];
-var myCoins=parseInt(localStorage.getItem('techhub_coins')||'0');
-function fmt(n){return 'N'+n.toLocaleString();}
-function openWhatsApp(msg){window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg));}
-function showPage(name,el){
-  var pages=document.querySelectorAll('.page');
-  for(var i=0;i<pages.length;i++){pages[i].classList.remove('active');}
+var currentCat = 'All';
+var cart = [];
+try{ cart = JSON.parse(localStorage.getItem('techhub_cart')||'[]'); }catch(e){ cart=[]; }
+var currentProduct = null, currentQty = 1;
+function fmt(n){ return 'N' + n.toLocaleString(); }
+function showPage(name, el){
+  var pages = document.querySelectorAll('.page');
+  for(var i=0;i<pages.length;i++) pages[i].classList.remove('active');
   document.getElementById('page-'+name).classList.add('active');
-  var btns=document.querySelectorAll('.bottomNav button');
-  for(var j=0;j<btns.length;j++){btns[j].classList.remove('active');}
-  if(el){el.classList.add('active');}
+  var btns = document.querySelectorAll('.bottomNav button');
+  for(var j=0;j<btns.length;j++) btns[j].classList.remove('active');
+  if(el) el.classList.add('active');
   window.scrollTo(0,0);
-  if(name==='cart'){updateCartUI();}
+  if(name==='cart') updateCartUI();
 }
-function setCat(c,el){
-  currentCat=c;
-  var btns=document.querySelectorAll('#catNav button');
-  for(var i=0;i<btns.length;i++){btns[i].classList.remove('active');}
-  el.classList.add('active'); render(); showPage('home');
-}
-function setBudget(min,max,el){
-  budgetMin=min; budgetMax=max;
-  var btns=document.querySelectorAll('.budgetRow button');
-  for(var i=0;i<btns.length;i++){btns[i].classList.remove('active');}
-  el.classList.add('active'); render();
+function setCat(c, el){
+  currentCat = c;
+  var btns = document.querySelectorAll('#catNav button');
+  for(var i=0;i<btns.length;i++) btns[i].classList.remove('active');
+  el.classList.add('active');
+  render();
 }
 function getFiltered(){
-  var q=document.getElementById('searchInput').value.toLowerCase();
-  var list=[];
+  var q = document.getElementById('searchInput').value.toLowerCase();
+  var list = [];
   for(var i=0;i<products.length;i++){
-    var p=products[i];
-    var matchCat=(currentCat==='All'||p.cat===currentCat);
-    var matchSearch=(p.name.toLowerCase().indexOf(q)>-1||p.cat.toLowerCase().indexOf(q)>-1);
-    var matchBudget=(p.price>=budgetMin&&p.price<=budgetMax);
-    if(matchCat&&matchSearch&&matchBudget){list.push(p);}
+    var p = products[i];
+    if((currentCat==='All'||p.cat===currentCat) && (p.name.toLowerCase().indexOf(q)>-1 || p.cat.toLowerCase().indexOf(q)>-1)) list.push(p);
   }
-  var s=document.getElementById('sortSelect').value;
-  if(s==='high'){list.sort(function(a,b){return b.price-a.price;});}
-  if(s==='low'){list.sort(function(a,b){return a.price-b.price;});}
-  if(s==='name'){list.sort(function(a,b){return a.name.localeCompare(b.name);});}
+  var s = document.getElementById('sortSelect').value;
+  if(s==='high') list.sort(function(a,b){return b.price-a.price;});
+  if(s==='low') list.sort(function(a,b){return a.price-b.price;});
+  if(s==='name') list.sort(function(a,b){return a.name.localeCompare(b.name);});
   return list;
 }
-function getStock(p){ if(p.hot){return 2+(p.id%3);} return 5+(p.id%8); }
-function stockLabel(p){
-  var s=getStock(p);
-  if(s<=3){return '<div style="color:#d32f2f;font-size:11px;font-weight:900;margin-top:4px">Only '+s+' left in stock — Hurry!</div>';}
-  return '<div style="color:#0a7a2e;font-size:11px;margin-top:4px">In Stock ('+s+' available)</div>';
-}
 function cardHtml(p){
-  var save=Math.round((1-p.price/p.old)*100);
-  var heart=wishlist.indexOf(p.id)>-1?'❤️':'🤍';
-  return '<div class="card" onclick="openProduct('+p.id+')"><button class="wishBtn" onclick="event.stopPropagation();toggleWish('+p.id+',this)">'+heart+'</button><img src="'+p.img+'"><div class="cardBody"><span class="tag '+(p.hot?'hot':'')+'">'+(p.hot?'HOT':'IN STOCK')+'</span><div class="name">'+p.name+'</div><div class="spec">'+p.spec+'</div>'+stockLabel(p)+'<div class="price">'+fmt(p.price)+' <span class="old">'+fmt(p.old)+'</span></div><div style="font-size:11px;color:#0a7a2e">Save '+save+'% • '+p.cat+'</div><button class="add" onclick="event.stopPropagation();quickAdd('+p.id+')">Add to Cart</button><div style="display:flex;gap:6px;margin-top:6px"><button class="smallBtn" onclick="event.stopPropagation();addToCompare('+p.id+')">Compare</button><button class="smallBtn" onclick="event.stopPropagation();notifyMe('+p.id+')">Notify Me</button></div></div></div>';
+  var stock = p.hot ? 2 + (p.id % 3) : 6 + (p.id % 5);
+  var stockText = stock <= 3 ? '<div class="stock low">Only '+stock+' left — Hurry!</div>' : '<div class="stock">In Stock ('+stock+' available)</div>';
+  return '<div class="card" onclick="openProduct('+p.id+')"><img src="'+p.img+'"><div class="cardBody"><span class="badge '+(p.hot?'hot':'')+'">'+(p.hot?'HOT':'IN STOCK')+'</span><div class="pname">'+p.name+'</div><div class="pspec">'+p.spec+'</div>'+stockText+'<div class="price">'+fmt(p.price)+' <span class="old">'+fmt(p.old)+'</span></div><button class="addBtn" onclick="event.stopPropagation();quickAdd('+p.id+')">Add to Cart</button></div></div>';
 }
 function render(){
-  var list=getFiltered();
-  document.getElementById('countLabel').innerText=currentCat==='All'?'All Products ('+list.length+')':currentCat+' ('+list.length+')';
-  var html='';
-  for(var i=0;i<list.length;i++){html+=cardHtml(list[i]);}
-  document.getElementById('grid').innerHTML=html;
-  document.getElementById('shopGrid').innerHTML=html;
-  var hot=[];
-  for(var j=0;j<products.length;j++){if(products[j].hot){hot.push(products[j]);}}
-  var swipeHtml='';
-  for(var k=0;k<hot.length;k++){
-    var p=hot[k];
-    var bg=k%3===0?'linear-gradient(90deg,#d32f2f,#ff5722)':k%3===1?'linear-gradient(90deg,#0a4d8c,#00c853)':'linear-gradient(90deg,#4a148c,#ff6f00)';
-    swipeHtml+='<div class="slide" style="background:'+bg+'"><p>DEAL '+(k+1)+' — SAVE '+Math.round((1-p.price/p.old)*100)+'%</p><h3>'+p.name+'</h3><p>'+fmt(p.price)+'</p><button onclick="openProduct('+p.id+')">Buy Now</button></div>';
-  }
-  document.getElementById('swipeBox').innerHTML=swipeHtml;
+  var list = getFiltered();
+  var html = '';
+  for(var i=0;i<list.length;i++) html += cardHtml(list[i]);
+  document.getElementById('grid').innerHTML = html;
+  document.getElementById('shopGrid').innerHTML = html;
   updateCartUI();
-  document.getElementById('wishCount').innerText=wishlist.length;
 }
 function openProduct(id){
-  for(var i=0;i<products.length;i++){if(products[i].id===id){currentProduct=products[i];}}
-  currentQty=1;
-  document.getElementById('mImg').src=currentProduct.img;
-  document.getElementById('mName').innerText=currentProduct.name;
-  document.getElementById('mSpec').innerText=currentProduct.spec+' • Category: '+currentProduct.cat+' • Condition: Brand New Sealed • Warranty: 1 Year';
-  document.getElementById('mPrice').innerText=fmt(currentProduct.price);
-  document.getElementById('mOld').innerText=fmt(currentProduct.old);
-  document.getElementById('mSave').innerText='SAVE '+Math.round((1-currentProduct.price/currentProduct.old)*100)+'%';
-  document.getElementById('mQty').innerText=currentQty;
+  for(var i=0;i<products.length;i++) if(products[i].id===id) currentProduct = products[i];
+  currentQty = 1;
+  document.getElementById('mImg').src = currentProduct.img;
+  document.getElementById('mName').innerText = currentProduct.name;
+  document.getElementById('mSpec').innerText = currentProduct.spec + ' • Category: ' + currentProduct.cat + ' • Brand New Sealed • 1 Year Warranty';
+  document.getElementById('mPrice').innerText = fmt(currentProduct.price);
+  document.getElementById('mOld').innerText = fmt(currentProduct.old);
+  document.getElementById('mQty').innerText = currentQty;
+  var revs = ['Original, sealed, fast delivery. Ordered in the morning, arrived same day. — Chinedu, Lekki','Very trusted seller. My phone is brand new, battery 100%. — Ada, Abuja','Cheaper than Computer Village, with warranty. I will buy again. — Tunde, Ikeja'];
+  document.getElementById('reviewText').innerText = revs[id % revs.length];
+  document.getElementById('reviewCount').innerText = 80 + (id * 7);
   document.getElementById('modal').classList.add('open');
-  if(recent.indexOf(id)===-1){recent.unshift(id);}
-  recent=recent.slice(0,4);
-  localStorage.setItem('techhub_recent',JSON.stringify(recent));
-  var revs=[['Chinedu, Lekki','Original, sealed, fast delivery. I ordered in the morning, it arrived in the afternoon.'],['Ada, Abuja','Very trusted seller. My iPhone is brand new, battery 100%.'],['Tunde, Ikeja','Cheaper than Computer Village, and it has warranty. I will buy again.'],['Fatima, Surulere','Paystack payment was smooth, screenshot and WhatsApp confirmation was fast.']];
-  var r=revs[id%revs.length];
-  document.getElementById('reviewText').innerText='"'+r[1]+' — '+r[0]+'"';
-  document.getElementById('reviewCount').innerText=80+(id*7);
-  if(recent.length>1){
-    var rh='<b>Recently Viewed</b><div class="grid" style="padding:8px 0">';
-    for(var j=0;j<recent.length;j++){
-      if(recent[j]!==id&&j<3){
-        for(var k=0;k<products.length;k++){if(products[k].id===recent[j]){rh+=cardHtml(products[k]);}}
-      }
-    }
-    rh+='</div>';
-    document.getElementById('recentBox').innerHTML=rh;
-  }
 }
-function closeModal(){document.getElementById('modal').classList.remove('open');}
-function changeQty(d){currentQty=Math.max(1,currentQty+d);document.getElementById('mQty').innerText=currentQty;}
+function closeModal(){ document.getElementById('modal').classList.remove('open'); }
+function changeQty(d){ currentQty = Math.max(1, currentQty + d); document.getElementById('mQty').innerText = currentQty; }
 function quickAdd(id){
-  var found=null;
-  for(var i=0;i<cart.length;i++){if(cart[i].id===id){found=cart[i];}}
-  if(found){found.qty++;}
-  else{cart.push({id:id,qty:1});}
+  var found = null;
+  for(var i=0;i<cart.length;i++) if(cart[i].id===id) found = cart[i];
+  if(found) found.qty++; else cart.push({id:id, qty:1});
   saveCart();
-  var pname='';
-  for(var j=0;j<products.length;j++){if(products[j].id===id){pname=products[j].name;}}
-  alert(pname+' added to cart');
+  alert('Added to cart');
 }
 function addToCartFromModal(){
-  var found=null;
-  for(var i=0;i<cart.length;i++){if(cart[i].id===currentProduct.id){found=cart[i];}}
-  if(found){found.qty+=currentQty;}
-  else{cart.push({id:currentProduct.id,qty:currentQty});}
+  var found = null;
+  for(var i=0;i<cart.length;i++) if(cart[i].id===currentProduct.id) found = cart[i];
+  if(found) found.qty += currentQty; else cart.push({id:currentProduct.id, qty:currentQty});
   saveCart(); closeModal(); showPage('cart');
 }
-function saveCart(){localStorage.setItem('techhub_cart',JSON.stringify(cart));updateCartUI();}
-function getCartProduct(item){
-  if(item.customPrice){return {name:item.customName,price:item.customPrice,img:'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=200'};}
-  for(var i=0;i<products.length;i++){if(products[i].id===item.id){return products[i];}}
-  return null;
-}
+function saveCart(){ localStorage.setItem('techhub_cart', JSON.stringify(cart)); updateCartUI(); }
+function getP(id){ for(var i=0;i<products.length;i++) if(products[i].id===id) return products[i]; return null; }
 function updateCartUI(){
-  var totalQty=0;
-  for(var i=0;i<cart.length;i++){totalQty+=cart[i].qty;}
-  document.getElementById('cartCount').innerText=totalQty;
-  document.getElementById('cartBadge').innerText=totalQty;
-  var listEl=document.getElementById('cartList');
-  var total=0;
-  if(cart.length===0){listEl.innerHTML='<p style="padding:14px;color:#666">Cart is empty. Go shopping!</p>';}
+  var totalQty = 0; for(var i=0;i<cart.length;i++) totalQty += cart[i].qty;
+  document.getElementById('cartCount').innerText = totalQty;
+  document.getElementById('cartBadge').innerText = totalQty;
+  var listEl = document.getElementById('cartList');
+  var total = 0;
+  if(cart.length===0){ listEl.innerHTML = '<p style="padding:14px;color:#64748b">Cart is empty. Go shopping!</p>'; }
   else{
-    var html='';
+    var html = '';
     for(var j=0;j<cart.length;j++){
-      var item=cart[j];
-      var p=getCartProduct(item);
-      total+=p.price*item.qty;
-      html+='<div class="cartItem"><img src="'+p.img+'"><div style="flex:1"><b style="font-size:13px">'+p.name+'</b><div>'+fmt(p.price)+' x '+item.qty+' = <b>'+fmt(p.price*item.qty)+'</b></div></div><button onclick="removeItem('+item.id+')" style="border:0;background:#ffebee;padding:8px;border-radius:8px">Delete</button></div>';
+      var p = getP(cart[j].id); total += p.price * cart[j].qty;
+      html += '<div class="cartItem"><img src="'+p.img+'"><div style="flex:1"><b style="font-size:13px">'+p.name+'</b><div>'+fmt(p.price)+' x '+cart[j].qty+' = <b>'+fmt(p.price*cart[j].qty)+'</b></div></div><button onclick="removeItem('+cart[j].id+')" style="background:#fee2e2;padding:8px 10px;border-radius:8px">Delete</button></div>';
     }
-    listEl.innerHTML=html;
+    listEl.innerHTML = html;
   }
-  var fee=3000;
-  var feeEl=document.getElementById('deliveryArea');
-  if(feeEl){fee=parseInt(feeEl.value);}
-  document.getElementById('totalText').innerText='Total (Product + Delivery): '+fmt(total+fee);
+  var fee = parseInt(document.getElementById('deliveryArea').value);
+  document.getElementById('deliveryText').innerText = 'Delivery: ' + (fee===0 ? 'FREE Pickup' : fmt(fee));
+  document.getElementById('totalText').innerText = 'Total (Product + Delivery): ' + fmt(total + fee);
 }
 function removeItem(id){
-  var newCart=[];
-  for(var i=0;i<cart.length;i++){if(cart[i].id!==id){newCart.push(cart[i]);}}
-  cart=newCart; saveCart(); updateCartUI();
-}
-function toggleWish(id,btn){
-  var idx=wishlist.indexOf(id);
-  if(idx>-1){wishlist.splice(idx,1);btn.innerText='🤍';}
-  else{wishlist.push(id);btn.innerText='❤️';alert('Added to Wishlist');}
-  localStorage.setItem('techhub_wish',JSON.stringify(wishlist));
-  document.getElementById('wishCount').innerText=wishlist.length;
-}
-function showWishlist(){
-  if(wishlist.length===0){alert('Wishlist is empty. Tap the heart on any product.');return;}
-  var html='<h3 style="padding:10px 0">My Wishlist</h3>';
-  for(var i=0;i<wishlist.length;i++){
-    for(var j=0;j<products.length;j++){
-      if(products[j].id===wishlist[i]){
-        html+='<div class="cartItem"><img src="'+products[j].img+'"><div style="flex:1"><b>'+products[j].name+'</b><div>'+fmt(products[j].price)+'</div></div><button onclick="openProduct('+products[j].id+')" style="background:#011c33;color:#fff;border:0;padding:8px 12px;border-radius:10px">View</button></div>';
-      }
-    }
-  }
-  document.getElementById('wishBox').innerHTML=html;
-  window.scrollTo(0,400);
-}
-function addToCompare(id){
-  if(compareList.indexOf(id)>-1){alert('Already in Compare');return;}
-  if(compareList.length>=2){alert('You can compare 2 products only. Clear compare first.');return;}
-  compareList.push(id);
-  document.getElementById('compareCount').innerText=compareList.length;
-  alert('Added to Compare');
-}
-function showCompare(){
-  if(compareList.length<2){alert('Add 2 products to Compare first. Tap Compare on any product.');return;}
-  var a=null,b=null;
-  for(var i=0;i<products.length;i++){if(products[i].id===compareList[0]){a=products[i];} if(products[i].id===compareList[1]){b=products[i];}}
-  document.getElementById('compareBox').innerHTML='<div style="background:#fff;padding:14px;border-radius:14px"><h3>Compare</h3><table style="width:100%;font-size:13px;margin-top:8px"><tr><td></td><td><b>'+a.name+'</b></td><td><b>'+b.name+'</b></td></tr><tr><td>Price</td><td>'+fmt(a.price)+'</td><td>'+fmt(b.price)+'</td></tr><tr><td>Specs</td><td>'+a.spec+'</td><td>'+b.spec+'</td></tr></table><button onclick="compareList=[];document.getElementById(\'compareCount\').innerText=0;document.getElementById(\'compareBox\').innerHTML=\'\'" style="margin-top:10px;padding:8px 14px;border-radius:10px;border:1px solid #ddd;background:#fff">Clear Compare</button></div>';
-}
-function notifyMe(id){
-  var p=null;
-  for(var i=0;i<products.length;i++){if(products[i].id===id){p=products[i];}}
-  openWhatsApp('Hello TechHub! Please notify me when '+p.name+' - '+fmt(p.price)+' is back in stock. My name is: ');
-}
-function addBundle(name,price){cart.push({id:1000+Math.floor(Math.random()*9000),qty:1,customName:name,customPrice:price});saveCart();alert(name+' added to cart');}
-function showRefer(){
-  var code='TECH-'+Math.floor(1000+Math.random()*9000);
-  document.getElementById('referBox').innerHTML='<div style="background:#fff8e1;padding:16px;border-radius:14px;border:1px solid #ffcc00"><h3>Refer and Earn Coins</h3><p style="font-size:13px;line-height:1.6;margin:8px 0">Invite a friend to buy from TechHub.<br>When they buy, <b>YOU get +200 Coins</b> and <b>THEY get +100 Coins</b>.<br>100 Coins = N1,000 discount on your next order.<br><br>Your Balance: <b>'+myCoins+' Coins</b><br>Your Refer Code: <b>'+code+'</b></p><button onclick="shareRefer(\''+code+'\')" style="background:#25D366;color:#fff;border:0;padding:12px;border-radius:10px;font-weight:900;width:100%">Share Refer Code on WhatsApp</button><p style="font-size:11px;color:#666;margin-top:8px">Coins are for discounts only. Coins cannot be withdrawn as cash.</p></div>';
-}
-function shareRefer(code){openWhatsApp('Hello! Buy original phones, laptops and PS5 from TechHub Lagos. Use my Refer Code '+code+' and we both earn Coins! Shop here: https://techhub-store.netlify.app');}
-function showAccount(){
-  var orders=[];
-  try{orders=JSON.parse(localStorage.getItem('techhub_orders')||'[]');}catch(e){orders=[];}
-  var hist='<p style="font-size:13px;color:#666">No orders yet. Your orders will appear here after you buy.</p>';
-  if(orders.length>0){
-    hist='';
-    for(var i=0;i<orders.length;i++){hist+='<div style="background:#f9f9f9;padding:10px;border-radius:10px;margin:6px 0;font-size:13px"><b>'+orders[i].ref+'</b> — '+fmt(orders[i].total)+' — '+orders[i].status+'</div>';}
-  }
-  document.getElementById('accountBox').innerHTML='<div style="background:#fff;padding:16px;border-radius:14px"><h3>My Account</h3><p style="font-size:13px">Name: '+(document.getElementById('custName').value||'Guest')+'<br>Coins Balance: <b>'+myCoins+' Coins</b> (100 Coins = N1,000 off)<br>Wishlist: '+wishlist.length+' items</p><h4 style="margin-top:12px">Order History</h4>'+hist+'<button onclick="openWhatsApp(\'Hello TechHub! I want to redeem my Coins\')" style="background:#011c33;color:#fff;border:0;padding:11px;border-radius:10px;font-weight:900;margin-top:10px;width:100%">Redeem My Coins</button></div>';
-}
-function openTrade(){
-  var oldPhone=prompt('What phone do you have now? Example: iPhone 12 128GB');
-  if(!oldPhone){return;}
-  var want=prompt('What phone do you want to buy? Example: iPhone 15');
-  openWhatsApp('Hello TechHub! TRADE-IN\n\nMy Old Phone: '+oldPhone+'\nI Want: '+want+'\n\nHow much discount will I get? I will send pictures of my old phone now.');
-}
-function bookRepair(service){
-  var phone=prompt('What phone or laptop model? Example: iPhone 13');
-  if(!phone){return;}
-  openWhatsApp('Hello TechHub! REPAIR BOOKING\n\nService: '+service+'\nModel: '+phone+'\n\nWhen can I bring it? What is total price?');
-}
-function bulkOrder(){
-  var qty=prompt('How many units do you want? Example: 10, 20, 50');
-  if(!qty){return;}
-  var prod=prompt('Which product? Example: iPhone 13, HP Laptop');
-  openWhatsApp('Hello TechHub! BULK ORDER\n\nProduct: '+(prod||'')+'\nQuantity: '+qty+'\nCompany / Name: \n\nPlease send wholesale price.');
-}
-function calcDelivery(){
-  var fee=parseInt(document.getElementById('deliveryArea').value);
-  document.getElementById('deliveryText').innerText='Delivery: '+(fee===0?'FREE Pickup':fmt(fee));
-  updateCartUI();
-}
-function trackOrderBetter(){
-  var ref=document.getElementById('trackInput').value;
-  if(!ref){alert('Enter Order Reference');return;}
-  alert('Order '+ref+' Status:\n\nPayment Confirmed\nPacking...\nOut for Delivery\n\nWe will send you WhatsApp update. Or chat us: +234 812 611 0125');
+  var nc = [];
+  for(var i=0;i<cart.length;i++) if(cart[i].id!==id) nc.push(cart[i]);
+  cart = nc; saveCart(); updateCartUI();
 }
 function orderWhatsApp(){
-  var total=0;
-  for(var i=0;i<cart.length;i++){var p=getCartProduct(cart[i]);total+=p.price*cart[i].qty;}
-  var msg='Hello TechHub! I want to order:\n';
-  for(var j=0;j<cart.length;j++){var pr=getCartProduct(cart[j]);msg+='- '+pr.name+' x'+cart[j].qty+' = '+fmt(pr.price*cart[j].qty)+'\n';}
-  msg+='\nTotal: '+fmt(total)+'\nName: '+document.getElementById('custName').value+'\nAddress: '+document.getElementById('custAddr').value;
-  openWhatsApp(msg);
+  var total = 0; var msg = 'Hello TechHub! I want to order:\n';
+  for(var i=0;i<cart.length;i++){ var p = getP(cart[i].id); total += p.price*cart[i].qty; msg += '- '+p.name+' x'+cart[i].qty+' = '+fmt(p.price*cart[i].qty)+'\n'; }
+  msg += '\nTotal: '+fmt(total)+'\nName: '+document.getElementById('custName').value+'\nAddress: '+document.getElementById('custAddr').value;
+  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg));
 }
-function buyWhatsApp(){openWhatsApp('Hello! I want to buy '+currentProduct.name+' - '+fmt(currentProduct.price));}
+function buyWhatsApp(){ window.open('https://wa.me/'+WA+'?text='+encodeURIComponent('Hello! I want to buy '+currentProduct.name+' - '+fmt(currentProduct.price))); }
 function checkoutPaystack(){
-  var total=0;
-  for(var i=0;i<cart.length;i++){var p=getCartProduct(cart[i]);total+=p.price*cart[i].qty;}
-  if(total===0){alert('Cart is empty! Add a product first.');return;}
-  if(!document.getElementById('custEmail').value){alert('Enter email first for receipt');return;}
-  var handler=PaystackPop.setup({
-    key:PAYSTACK_PUBLIC_KEY,
-    email:document.getElementById('custEmail').value,
-    amount:total*100,
-    currency:'NGN',
-    ref:'TH-'+Date.now(),
-    callback:function(r){
-      var orderText='';
-      for(var i=0;i<cart.length;i++){var pr=getCartProduct(cart[i]);orderText+='- '+pr.name+' x'+cart[i].qty+' = N'+(pr.price*cart[i].qty).toLocaleString()+'\n';}
-      var custName=document.getElementById('custName').value||'Customer';
-      var custAddr=document.getElementById('custAddr').value||'No address yet';
-      var custPhone=document.getElementById('custPhone').value||'';
-      var orders=[];
-      try{orders=JSON.parse(localStorage.getItem('techhub_orders')||'[]');}catch(e){orders=[];}
-      orders.push({ref:r.reference,total:total,items:orderText,status:'Payment Confirmed'});
-      localStorage.setItem('techhub_orders',JSON.stringify(orders));
-      alert('PAYMENT SUCCESSFUL!\n\nReference: '+r.reference+'\nAmount: N'+total.toLocaleString()+'\n\nSTEP 1: Please take a SCREENSHOT of this page as proof.\n\nSTEP 2: Tap OK, we will open WhatsApp for you.\nPlease send your screenshot and this message to confirm your order.');
-      var waMsg='Hello TechHub! I have paid!\n\nName: '+custName+'\nPhone: '+custPhone+'\nAddress: '+custAddr+'\n\nORDER:\n'+orderText+'\nTotal Paid: N'+total.toLocaleString()+'\nPaystack Reference: '+r.reference+'\n\nI have attached my payment screenshot.';
-      openWhatsApp(waMsg);
-      cart=[]; saveCart(); updateCartUI();
+  var total = 0;
+  for(var i=0;i<cart.length;i++){ var p = getP(cart[i].id); total += p.price*cart[i].qty; }
+  if(total===0){ alert('Cart is empty! Add a product first.'); return; }
+  if(!document.getElementById('custEmail').value){ alert('Enter email first for receipt'); return; }
+  var handler = PaystackPop.setup({
+    key: PAYSTACK_KEY,
+    email: document.getElementById('custEmail').value,
+    amount: total * 100,
+    currency: 'NGN',
+    ref: 'TH-' + Date.now(),
+    callback: function(r){
+      var orderText = '';
+      for(var i=0;i<cart.length;i++){ var pr = getP(cart[i].id); orderText += '- '+pr.name+' x'+cart[i].qty+' = N'+(pr.price*cart[i].qty).toLocaleString()+'\n'; }
+      alert('PAYMENT SUCCESSFUL!\n\nReference: '+r.reference+'\nAmount: N'+total.toLocaleString()+'\n\nSTEP 1: Please take a SCREENSHOT of this page as proof.\n\nSTEP 2: Tap OK, we will open WhatsApp. Send your screenshot to confirm your order.');
+      var waMsg = 'Hello TechHub! I have paid!\n\nName: '+(document.getElementById('custName').value||'Customer')+'\nAddress: '+(document.getElementById('custAddr').value||'')+'\n\nORDER:\n'+orderText+'\nTotal Paid: N'+total.toLocaleString()+'\nPaystack Reference: '+r.reference+'\n\nI have attached my payment screenshot.';
+      window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(waMsg));
+      cart = []; saveCart(); updateCartUI();
     },
-    onClose:function(){alert('Payment closed. If you have already paid, send screenshot to 【entity-WhatsApp¦canonical_name=WhatsApp】: +234 812 611 0125');}
+    onClose: function(){ alert('Payment closed. If you have already paid, send screenshot to 【entity-WhatsApp¦canonical_name=WhatsApp】: +234 812 611 0125'); }
   });
   handler.openIframe();
 }
-function askAI(){
-  var input=document.getElementById('aiInput');
-  var q=input.value.toLowerCase();
-  if(!q){return;}
-  var box=document.getElementById('aiMessages');
-  box.innerHTML+='<div style="background:#e3f2fd;padding:8px 10px;border-radius:12px;margin:6px 0;text-align:right">'+input.value+'</div>';
-  input.value='';
-  var ans='You can shop all products above. For fast reply, chat us on 【entity-WhatsApp¦canonical_name=WhatsApp】: +234 812 611 0125. We reply in 2 minutes.';
-  if(q.indexOf('iphone 15')>-1){ans='iPhone 15 (256GB) is N1,150,000 — In Stock. Tap the product to buy or tap Pay with Paystack.';}
-  else if(q.indexOf('iphone 16')>-1){ans='iPhone 16 Pro Max (1TB) is N2,350,000 — Only 2 left!';}
-  else if(q.indexOf('ps5')>-1||q.indexOf('playstation')>-1){ans='PS5 Slim is N985,000, PS5 Pro is N1,350,000. Both in stock. Free delivery in Lagos today.';}
-  else if(q.indexOf('samsung')>-1||q.indexOf('s24')>-1){ans='Samsung S24 Ultra is N1,850,000. 12GB RAM, 512GB, 200MP Camera.';}
-  else if(q.indexOf('laptop')>-1||q.indexOf('macbook')>-1){ans='MacBook Pro 14 M4 Pro is N2,850,000, HP Pavilion Student is N680,000. All with 1 year warranty.';}
-  else if(q.indexOf('delivery')>-1||q.indexOf('lekki')>-1||q.indexOf('abuja')>-1){ans='Delivery: Lagos 2-4 hours (N3,000), Abuja 24hrs (N5,000), Other states 2-3 days (N8,000). Pickup at Computer Village is FREE.';}
-  else if(q.indexOf('warranty')>-1||q.indexOf('original')>-1){ans='Yes, 100% original, sealed, with receipt and 1 Year Warranty. 7 Days Return if any fault.';}
-  else if(q.indexOf('trade')>-1||q.indexOf('swap')>-1){ans='Yes! Tap Trade-In button. Send your old phone model, we will give you discount on new phone.';}
-  else if(q.indexOf('repair')>-1){ans='Repair: Screen from N35,000 (1hr), Battery from N25,000 (30mins), Laptop from N40,000. Tap Book Repair.';}
-  else if(q.indexOf('coin')>-1){ans='Refer and Earn: Invite friend = +200 Coins. 100 Coins = N1,000 discount. Coins are for discount only.';}
-  box.innerHTML+='<div style="background:#f0f0f0;padding:8px 10px;border-radius:12px;margin:6px 0">'+ans+'</div>';
-  box.scrollTop=box.scrollHeight;
+function trackOrder(){
+  var ref = document.getElementById('trackInput').value;
+  if(!ref){ alert('Enter Order Reference'); return; }
+  alert('Order '+ref+' Status:\n\nPayment Confirmed\nPacking...\nOut for Delivery\n\nWe will send you 【entity-WhatsApp¦canonical_name=WhatsApp】 update.');
 }
-document.getElementById('aiInput').addEventListener('keypress',function(e){if(e.key==='Enter'){askAI();}});
-var flashSec=2*3600+59*60+59;
-setInterval(function(){flashSec--;if(flashSec<0){flashSec=2*3600;}var h=String(Math.floor(flashSec/3600)).padStart(2,'0');var m=String(Math.floor(flashSec%3600/60)).padStart(2,'0');var s=String(flashSec%60).padStart(2,'0');document.getElementById('flashTimer').innerText=h+':'+m+':'+s;},1000);
 render();
 </script>
 </body>
