@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login - TechHub Store</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://js.paystack.co/v1/inline.js"></script>
+</head><body>
+<div class="topbar">Welcome to TechHub • Lagos • Nigeria</div>
+<header><div class="headerRow"><a href="index.html" class="logo">Tech<span>Hub</span><small>LAGOS • NIGERIA</small></a><a href="index.html" class="iconBtn">✕</a></div></header>
+
+<div class="wrap" style="max-width:480px">
+<div style="background:#fff;border-radius:24px;padding:26px;margin-top:18px;text-align:center;border:1px solid #eef0ff">
+<div style="font-size:32px;font-weight:900">Tech<span style="color:#7c3aed">Hub</span></div>
+<p style="color:#6b7280;font-size:13px;margin:4px 0 14px">LAGOS • NIGERIA</p>
+<h2>Welcome</h2>
+<p style="font-size:13px;color:#6b7280;margin:6px 0 14px">Create an Account to enter the store.<br>We will send you a confirmation email.</p>
+<input id="gateName" placeholder="Your Full Name">
+<input id="gateEmail" placeholder="Email Address">
+<input id="gatePass" type="password" placeholder="Password">
+<input id="gateBirthday" type="date">
+<button class="btn btnGrad btnFull" onclick="gateLogin()">Login / Sign Up</button>
+<p style="font-weight:800;margin:14px 0 8px">Or</p>
+<button onclick="googleLogin()" style="width:100%;background:#fff;border:1px solid #e5e7eb;padding:13px;border-radius:12px;font-weight:800;cursor:pointer">Continue with Google</button>
+<p id="gateMsg" style="color:#ef4444;font-size:13px;margin-top:12px"></p>
+<button onclick="resendConfirmation()" style="background:none;border:0;color:#16a34a;font-weight:800;font-size:13px;cursor:pointer;display:none" id="resendBtn">Resend Confirmation Email</button>
+<p style="font-size:12px;color:#6b7280;margin-top:14px">By continuing, you agree to our Terms & 7 Days Return Policy.</p>
+</div>
+<div class="box" style="text-align:center"><p style="font-size:13px;color:#6b7280">Already have an account? Just enter same Email + Password and click Login — it will log you in.</p></div>
+</div>
+
+<nav class="nav"><a href="index.html"><span>🏠</span>Home</a><a href="shop.html"><span>🛍️</span>Shop</a><a href="flash-sale.html"><span>🔥</span>Flash</a><a href="cart.html"><span>🛒</span>Cart (<span id="cartCount2">0</span>)</a><a href="account.html"><span>👤</span>Account</a></nav>
+
+<script src="app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+let em=localStorage.getItem('th_user_email');
+if(em){document.getElementById('gateEmail').value=em;}
+// If user just clicked email confirmation link, Supabase session will exist
+if(supabaseClient){
+supabaseClient.auth.getSession().then(function(res){
+if(res.data && res.data.session){
+window.location.href='index.html';
+}
+});
+}
+});
+</script></body></html>
