@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Dashboard - TechHub</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://js.paystack.co/v1/inline.js"></script>
+</head><body>
+<div class="topbar">Admin Dashboard • TechHub • Owner Only</div>
+<header><div class="headerRow"><a href="index.html" class="logo">Tech<span>Hub</span><small>ADMIN</small></a><a href="index.html" class="iconBtn">🏠 Store</a></div></header>
+
+<div class="wrap">
+<div id="adminLogin" style="background:#fff;border-radius:20px;padding:22px;margin-top:16px;text-align:center"><h2>Admin Login</h2><p style="font-size:13px;color:#6b7280">Only TechHub Owner can enter.</p><input id="adminPass" type="password" placeholder="Admin Password"><button class="btn btnGrad btnFull" onclick="adminLogin()">Enter Dashboard →</button><p style="font-size:12px;color:#6b7280;margin-top:10px">Default password: <b>techhub123</b> — change it in admin.html code later</p></div>
+
+<div id="adminPanel" style="display:none">
+<div style="margin-top:14px"><h1 class="sectionTitle">Dashboard</h1><p class="sectionSub">Today's sales, profit & orders</p><div class="underline"></div></div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+<div class="box" style="text-align:center"><p style="font-size:13px;color:#6b7280">Total Revenue</p><p id="statRevenue" style="font-size:20px;font-weight:900">₦0</p></div>
+<div class="box" style="text-align:center"><p style="font-size:13px;color:#6b7280">Total Profit</p><p id="statProfit" style="font-size:20px;font-weight:900;color:#16a34a">₦0</p></div>
+<div class="box" style="text-align:center"><p style="font-size:13px;color:#6b7280">Total Orders</p><p id="statOrders" style="font-size:20px;font-weight:900">0</p></div>
+<div class="box" style="text-align:center"><p style="font-size:13px;color:#6b7280">Total Customers</p><p id="statCustomers" style="font-size:20px;font-weight:900">0</p></div>
+</div>
+
+<div class="box"><h3>📦 All Orders</h3><div id="adminOrders"></div></div>
+
+<div class="box"><h3>🏷️ Add / Edit Product</h3>
+<input id="pName" placeholder="Product Name e.g iPhone 15 Pro Max">
+<input id="pPrice" type="number" placeholder="Selling Price">
+<input id="pCost" type="number" placeholder="Cost Price (for profit)">
+<input id="pOld" type="number" placeholder="Old Price">
+<input id="pStock" type="number" placeholder="Stock">
+<input id="pImg" placeholder="Image URL">
+<input id="pDesc" placeholder="Description">
+<select id="pCat"><option value="ios">iPhone (iOS)</option><option value="android">Android</option><option value="laptop">Laptop</option><option value="accessories">Accessories</option><option value="pc">PC</option></select>
+<select id="pCond"><option>Brand New</option><option>UK Used</option><option>Refurbished</option></select>
+<button class="btn btnGrad btnFull" onclick="adminAddProduct()">Add Product →</button>
+<p id="adminAddMsg" style="font-size:13px;color:#16a34a;font-weight:700;margin-top:8px"></p>
+<div id="adminProducts" style="margin-top:12px"></div>
+</div>
+
+<div class="box"><h3>🎟️ Coupons</h3><input id="cCode" placeholder="Code e.g TECH10"><input id="cDisc" type="number" placeholder="Discount %"><button class="btn btnGhost btnFull" onclick="adminAddCoupon()">Add Coupon</button><div id="adminCoupons"></div></div>
+
+<div class="box"><h3>📦 Bulk Requests</h3><div id="adminBulk"></div></div>
+<div class="box"><h3>🏪 Vendor Applications</h3><div id="adminVendors"></div></div>
+<div class="box"><h3>👥 Customers</h3><div id="adminCustomers"></div></div>
+
+<button class="btn btnFull" style="background:#fee2e2;color:#111827;margin-top:12px" onclick="adminLogout()">Logout Admin</button>
+</div>
+</div>
+
+<script src="app.js"></script>
+<script>
+function adminLogin(){
+let pass=document.getElementById('adminPass').value;
+if(pass==='techhub123'){localStorage.setItem('th_admin','1');showAdmin();}else{alert('Wrong password');}
+}
+function adminLogout(){localStorage.removeItem('th_admin');location.reload();}
+function showAdmin(){
+document.getElementById('adminLogin').style.display='none';
+document.getElementById('adminPanel').style.display='block';
+renderAdmin();
+}
+function updateOrderStatus(i,status){
+let orders=JSON.parse(localStorage.getItem('th_orders')||'[]');
+orders[i].status=status;
+localStorage.setItem('th_orders',JSON.stringify(orders));
+renderAdmin();
+}
+function adminAddProduct(){
+let name=document.getElementById('pName').value;
+let price=parseInt(document.getElementById('pPrice').value||'0');
+if(!name||!price) return alert('Enter Name + Price');
+let products=getProducts();
+let newId=products.length?Math.max.apply(null,products.map(function(p){return p.id}))+1:1;
+products.push({id:newId,name:name,price:price,cost:parseInt(document.getElementById('pCost').value||'0'),old:parseInt(document.getElementById('pOld').value||price),stock:parseInt(document.getElementById('pStock').value||'10'),img:document.getElementById('pImg').value||'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400',desc:document.getElementById('pDesc').value||name,cat:document.getElementById('pCat').value,cond:document.getElementById('pCond').value,sales:0,rating:5});
+saveProducts(products);
+document.getElementById('adminAddMsg').innerText='Product Added!';
+renderAdmin();
+}
+function adminDeleteProduct(id){
+let products=getProducts().filter(function(p){return p.id!==id});
+saveProducts(products);renderAdmin();
+}
+function adminAddCoupon(){
+let code=document.getElementById('cCode').value.trim().toUpperCase();
+let disc=parseInt(document.getElementById('cDisc').value||'0');
+if(!code||!disc) return alert('Enter Code + %');
+let c=getCoupons();c.push({code:code,discount:disc});localStorage.setItem('th_coupons',JSON.stringify(c));renderAdmin();
+}
+function renderAdmin(){
+let orders=JSON.parse(localStorage.getItem('th_orders')||'[]');
+let rev=0,prof=0;for(let i=0;i<orders.length;i++){rev+=orders[i].total||0;prof+=orders[i].profit||0;}
+document.getElementById('statRevenue').innerText=formatN(rev);
+document.getElementById('statProfit').innerText=formatN(prof);
+document.getElementById('statOrders').innerText=orders.length;
+let cust=JSON.parse(localStorage.getItem('th_customers')||'[]');
+document.getElementById('statCustomers').innerText=cust.length;
+let h='';
+for(let i=0;i<orders.length;i++){let o=orders[i];h+='<div style="border:1px solid #eef0ff;border-radius:12px;padding:12px;margin:8px 0"><b>'+o.id+'</b> — '+formatN(o.total)+' — '+o.status+'<br><small>'+o.date+' • '+o.method+' • '+o.name+' • '+o.phone+' • '+o.address+'</small><br>Profit: '+formatN(o.profit||0)+' | Cost: '+formatN(o.cost||0)+'<br><select onchange="updateOrderStatus('+i+',this.value)"><option>'+o.status+'</option><option>Confirmed</option><option>Packed</option><option>On Delivery</option><option>Delivered</option></select></div>';}
+document.getElementById('adminOrders').innerHTML=h||'<p>No orders yet.</p>';
+let ph='';
+let prods=getProducts();
+for(let i=0;i<prods.length;i++){let p=prods[i];ph+='<div style="display:flex;gap:10px;align-items:center;border:1px solid #eef0ff;border-radius:12px;padding:8px;margin:6px 0"><img src="'+p.img+'" style="width:50px;height:50px;object-fit:cover;border-radius:8px"><div style="flex:1"><b>'+p.name+'</b><br><small>'+formatN(p.price)+' • Stock: '+p.stock+' • Sales: '+(p.sales||0)+'</small></div><button onclick="adminDeleteProduct('+p.id+')" style="background:#fee2e2;border:0;padding:8px;border-radius:8px;font-weight:800">Delete</button></div>';}
+document.getElementById('adminProducts').innerHTML=ph;
+let ch='';let coupons=getCoupons();for(let i=0;i<coupons.length;i++){ch+='<p>'+coupons[i].code+' — '+coupons[i].discount+'% OFF</p>';}
+document.getElementById('adminCoupons').innerHTML=ch||'<p>No coupons.</p>';
+let bulk=JSON.parse(localStorage.getItem('th_bulk_orders')||'[]');
+let bh='';for(let i=0;i<bulk.length;i++){bh+='<div style="border:1px solid #eef0ff;padding:10px;border-radius:12px;margin:6px 0"><b>'+bulk[i].id+'</b> — '+bulk[i].name+' — '+bulk[i].phone+'<br>'+bulk[i].items+' — Qty: '+bulk[i].qty+'</div>';}
+document.getElementById('adminBulk').innerHTML=bh||'<p>No bulk requests.</p>';
+let vend=JSON.parse(localStorage.getItem('th_vendor_apps')||'[]');
+let vh='';for(let i=0;i<vend.length;i++){vh+='<div style="border:1px solid #eef0ff;padding:10px;border-radius:12px;margin:6px 0"><b>'+vend[i].id+'</b> — '+vend[i].name+' — '+vend[i].shop+'<br>'+vend[i].product+' — '+vend[i].phone+'</div>';}
+document.getElementById('adminVendors').innerHTML=vh||'<p>No vendor applications.</p>';
+let cuh='';for(let i=0;i<cust.length;i++){cuh+='<p>'+cust[i].name+' — '+cust[i].email+' — '+(cust[i].date||'')+'</p>';}
+document.getElementById('adminCustomers').innerHTML=cuh||'<p>No customers yet.</p>';
+}
+document.addEventListener('DOMContentLoaded',function(){if(localStorage.getItem('th_admin')==='1') showAdmin();});
+</script></body></html>
