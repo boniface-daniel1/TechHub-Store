@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sell On TechHub - TechHub Store</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://js.paystack.co/v1/inline.js"></script>
+</head><body>
+<div class="topbar">Sell On TechHub • Earn Daily • TechHub</div>
+<header><div class="headerRow"><a href="index.html" class="logo">Tech<span>Hub</span><small>LAGOS • NIGERIA</small></a><div style="display:flex;gap:8px;align-items:center"><div class="coin" id="coinBadge">Coins 0</div><a href="cart.html" class="iconBtn">🛒 (<span id="cartCount">0</span>)</a></div></div></header>
+
+<div class="wrap">
+<div style="margin-top:14px"><h1 class="sectionTitle">Sell On TechHub</h1><p class="sectionSub">List your phones, laptops & accessories. We help you sell to Lagos.</p><div class="underline"></div></div>
+
+<div class="box"><h3>How It Works</h3><p style="font-size:13px;color:#6b7280;line-height:1.8;margin-top:8px">1. Fill form below<br>2. We review your product<br>3. Your product goes live on TechHub<br>4. You get paid when it sells — 5% commission only</p></div>
+
+<div class="box"><h3>Become A Vendor</h3>
+<input id="vName" placeholder="Your Full Name">
+<input id="vPhone" placeholder="Phone Number / 【entity-WhatsApp¦canonical_name=WhatsApp】">
+<input id="vShop" placeholder="Shop Name e.g Daniel Gadgets">
+<input id="vProduct" placeholder="What do you want to sell? e.g iPhone 13">
+<textarea id="vDesc" placeholder="Describe your product — Condition, Price, Location"></textarea>
+<button class="btn btnGrad btnFull" onclick="submitVendor()">Apply As Vendor →</button>
+<p id="vendorMsg" style="font-size:13px;font-weight:700;margin-top:10px"></p>
+</div>
+
+<div class="box"><h3>Vendor Benefits</h3><p style="font-size:13px;color:#6b7280;line-height:1.8">✅ Free listing — no upfront fee<br>✅ Reach 10,000+ buyers in Lagos<br>✅ Paystack payment — safe & fast<br>✅ Only 5% commission when you sell</p></div>
+</div>
+
+<footer><div style="font-size:22px;font-weight:900">Tech<span style="color:#a5b4fc">Hub</span></div><p style="color:#cbd5e1;margin:8px 0">Original Phones, Laptops & Accessories in Lagos.</p><div style="margin-top:12px;display:flex;gap:14px;flex-wrap:wrap"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="cart.html">Cart</a><a href="account.html">Account</a></div></footer>
+<nav class="nav"><a href="index.html"><span>🏠</span>Home</a><a href="shop.html"><span>🛍️</span>Shop</a><a href="flash-sale.html"><span>🔥</span>Flash</a><a href="cart.html"><span>🛒</span>Cart (<span id="cartCount2">0</span>)</a><a href="account.html"><span>👤</span>Account</a></nav>
+<a class="waFloat" href="https://wa.me/2348126110125?text=Hi%20TechHub" target="_blank">💬</a>
+
+<script src="app.js"></script>
+<script>
+function submitVendor(){
+let name=document.getElementById('vName').value;
+let phone=document.getElementById('vPhone').value;
+let shop=document.getElementById('vShop').value;
+let prod=document.getElementById('vProduct').value;
+if(!name||!phone||!prod){alert('Please fill Name, Phone and Product');return;}
+let list=JSON.parse(localStorage.getItem('th_vendor_apps')||'[]');
+let app={id:'VENDOR-'+Date.now(),name:name,phone:phone,shop:shop,product:prod,desc:document.getElementById('vDesc').value,date:new Date().toLocaleString(),status:'Pending'};
+list.unshift(app);localStorage.setItem('th_vendor_apps',JSON.stringify(list));
+document.getElementById('vendorMsg').innerText='Application Sent! We will contact you on WhatsApp. ID: '+app.id;
+window.open('https://wa.me/2348126110125?text='+encodeURIComponent('Vendor Application '+app.id+' — '+name+' — Shop: '+shop+' — Product: '+prod),'_blank');
+}
+document.addEventListener('DOMContentLoaded',function(){updateCartCount();});
+</script></body></html>
