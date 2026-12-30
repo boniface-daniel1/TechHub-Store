@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flash Sale - TechHub Store</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://js.paystack.co/v1/inline.js"></script>
+</head><body>
+<div class="topbar">🔥 FLASH SALE — Extra 10% OFF with code TECH10</div>
+<header><div class="headerRow"><a href="index.html" class="logo">Tech<span>Hub</span><small>LAGOS • NIGERIA</small></a><div style="display:flex;gap:8px;align-items:center"><div class="coin" id="coinBadge">Coins 0</div><a href="cart.html" class="iconBtn">🛒 (<span id="cartCount">0</span>)</a></div></div></header>
+
+<div class="wrap">
+<div class="flashBanner" style="margin-top:14px"><div><p style="font-size:12px;opacity:.9">🔥 FLASH SALE</p><h2 style="font-size:28px;line-height:1.1;margin:6px 0">Extra 10% OFF<br>Today Only</h2><p style="font-size:13px;opacity:.9">Use code <b>TECH10</b> at checkout</p><div class="flashRow"><div class="flashTime"><b id="fh">02</b><span style="font-size:11px">Hours</span></div><div class="flashTime"><b id="fm">00</b><span style="font-size:11px">Mins</span></div><div class="flashTime"><b id="fs">00</b><span style="font-size:11px">Secs</span></div></div></div><div style="font-size:70px">🔥</div></div>
+
+<div style="margin-top:18px"><h2 class="sectionTitle">Flash Sale Products</h2><p class="sectionSub">Hurry! Limited stock — when it finishes, price goes back up.</p><div class="underline"></div></div>
+<div id="flashGrid"></div>
+
+<div class="box"><h3>How Flash Sale Works</h3><p style="font-size:13px;color:#6b7280;line-height:1.7;margin-top:8px">1. Add product to cart<br>2. Enter code <b>TECH10</b> at checkout<br>3. Pay with Paystack or Pay on Delivery<br>4. Delivery in Lagos Today / Tomorrow</p></div>
+</div>
+
+<footer><div style="font-size:22px;font-weight:900">Tech<span style="color:#a5b4fc">Hub</span></div><p style="color:#cbd5e1;margin:8px 0">Original Phones, Laptops & Accessories in Lagos.</p><div style="margin-top:12px;display:flex;gap:14px;flex-wrap:wrap"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="cart.html">Cart</a><a href="account.html">Account</a></div></footer>
+<nav class="nav"><a href="index.html"><span>🏠</span>Home</a><a href="shop.html"><span>🛍️</span>Shop</a><a href="flash-sale.html" class="active"><span>🔥</span>Flash</a><a href="cart.html"><span>🛒</span>Cart (<span id="cartCount2">0</span>)</a><a href="account.html"><span>👤</span>Account</a></nav>
+<a class="waFloat" href="https://wa.me/2348126110125?text=Hi%20TechHub" target="_blank">💬</a>
+
+<script src="app.js"></script>
+<script>
+function renderFlash(){
+let all=getProducts().filter(function(p){return !p.hidden});
+let flash=all.slice(0,8);
+let html='';
+for(let i=0;i<flash.length;i++){
+let p=flash[i];
+let flashPrice=Math.round(p.price*0.9);
+let soldPct=Math.min(85, 30 + (p.id*5) % 60);
+html+='<div class="horCard"><img src="'+p.img+'" onclick="openProduct('+p.id+')"><div class="info"><div style="display:flex;justify-content:space-between;align-items:flex-start"><h3 style="font-size:15px">'+p.name+'</h3><span class="save">-10%</span></div><p style="font-size:12px;color:#6b7280">'+p.desc+'</p><div style="margin:6px 0"><span style="font-size:18px;font-weight:900;color:#dc2626">'+formatN(flashPrice)+'</span> <span class="old">'+formatN(p.price)+'</span></div><div style="font-size:11px;color:#dc2626;font-weight:700">🔥 '+soldPct+'% Sold • Only '+p.stock+' left</div><div class="progress"><i style="width:'+soldPct+'%"></i></div><button class="btn btnGrad" style="padding:10px 18px;font-size:13px" onclick="addCart('+p.id+')">Buy Now</button> <button class="btn btnGhost" style="padding:10px 14px;font-size:13px" onclick="openProduct('+p.id+')">View</button></div></div>';
+}
+document.getElementById('flashGrid').innerHTML=html;
+let flashEnd=Date.now()+2*60*60*1000;setInterval(function(){let diff=flashEnd-Date.now();if(diff<0) diff=0;let h=Math.floor(diff/3600000);let m=Math.floor(diff%3600000/60000);let s=Math.floor(diff%60000/1000);document.getElementById('fh').innerText=String(h).padStart(2,'0');document.getElementById('fm').innerText=String(m).padStart(2,'0');document.getElementById('fs').innerText=String(s).padStart(2,'0');},1000);
+updateCartCount();
+}
+document.addEventListener('DOMContentLoaded',renderFlash);
+</script></body></html>
