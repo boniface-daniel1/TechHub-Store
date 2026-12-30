@@ -13,25 +13,43 @@ let DEFAULTS = [
 {id:7,cat:'android',name:'Tecno Camon 30',desc:'12GB RAM • 256GB • 70W Fast Charge',price:342000,old:389000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600',stock:8,sales:44,cost:280000},
 {id:8,cat:'android',name:'Infinix Note 40 Pro',desc:'12GB RAM • 256GB • AMOLED',price:398000,old:435000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600',stock:7,sales:39,cost:320000},
 {id:9,cat:'android',name:'Google Pixel 8',desc:'8GB RAM • 128GB • Best Camera',price:720000,old:810000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=600',stock:3,sales:21,cost:600000},
-{id:10,cat:'laptop',name:'【entity-HP¦canonical_name=HP】 Pavilion 15',desc:'Core i5 • 16GB • 512GB SSD',price:785000,old:890000,best:true,cond:'New',img:'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600',stock:4,sales:58,cost:650000},
+{id:10,cat:'laptop',name:' 【entity-HP¦canonical_name=HP】 Pavilion 15',desc:'Core i5 • 16GB • 512GB SSD',price:785000,old:890000,best:true,cond:'New',img:'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600',stock:4,sales:58,cost:650000},
 {id:11,cat:'laptop',name:'MacBook Air M2',desc:'8GB • 256GB SSD • 13.6 inch',price:1150000,old:1280000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600',stock:2,sales:33,cost:980000},
-{id:12,cat:'laptop',name:'【entity-Lenovo¦canonical_name=Lenovo】 IdeaPad Slim 3',desc:'Core i3 • 8GB • 512GB SSD',price:520000,old:590000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600',stock:6,sales:27,cost:430000},
-{id:13,cat:'laptop',name:'【entity-Dell¦canonical_name=Dell】 XPS 13',desc:'Core i7 • 16GB • 1TB SSD',price:1450000,old:1600000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=600',stock:2,sales:14,cost:1250000},
-{id:14,cat:'laptop',name:'【entity-HP¦canonical_name=HP】 ProBook 14',desc:'Core i5 • 8GB • 256GB SSD',price:450000,old:520000,best:false,cond:'UK Used',img:'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600',stock:3,sales:19,cost:360000},
-{id:15,cat:'pc',name:'【entity-HP¦canonical_name=HP】 ProDesk Desktop PC',desc:'Core i5 • 8GB • 500GB • + Monitor',price:420000,old:480000,best:false,cond:'UK Used',img:'https://images.unsplash.com/photo-1587831990711-23ca6441447b?w=600',stock:3,sales:12,cost:330000},
+{id:12,cat:'laptop',name:' 【entity-Lenovo¦canonical_name=Lenovo】 IdeaPad Slim 3',desc:'Core i3 • 8GB • 512GB SSD',price:520000,old:590000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600',stock:6,sales:27,cost:430000},
+{id:13,cat:'laptop',name:' 【entity-Dell¦canonical_name=Dell】 XPS 13',desc:'Core i7 • 16GB • 1TB SSD',price:1450000,old:1600000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=600',stock:2,sales:14,cost:1250000},
+{id:14,cat:'laptop',name:' 【entity-HP¦canonical_name=HP】 ProBook 14',desc:'Core i5 • 8GB • 256GB SSD',price:450000,old:520000,best:false,cond:'UK Used',img:'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600',stock:3,sales:19,cost:360000},
+{id:15,cat:'pc',name:' 【entity-HP¦canonical_name=HP】 ProDesk Desktop PC',desc:'Core i5 • 8GB • 500GB • + Monitor',price:420000,old:480000,best:false,cond:'UK Used',img:'https://images.unsplash.com/photo-1587831990711-23ca6441447b?w=600',stock:3,sales:12,cost:330000},
 {id:16,cat:'pc',name:'Gaming PC - RTX 3060',desc:'Ryzen 5 • 16GB • 512GB SSD • RTX',price:1150000,old:1350000,best:true,cond:'New',img:'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=600',stock:2,sales:18,cost:950000},
-{id:17,cat:'accessory',name:'【entity-Logitech¦canonical_name=Logitech】 Wireless Mouse',desc:'Silent Click • 2.4GHz',price:18500,old:25000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=600',stock:20,sales:140,cost:12000},
+{id:17,cat:'accessory',name:' 【entity-Logitech¦canonical_name=Logitech】 Wireless Mouse',desc:'Silent Click • 2.4GHz',price:18500,old:25000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=600',stock:20,sales:140,cost:12000},
 {id:18,cat:'accessory',name:'RGB Mechanical Keyboard',desc:'Backlit • USB • Gaming',price:45000,old:58000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600',stock:15,sales:86,cost:30000},
-{id:19,cat:'accessory',name:'【entity-HP¦canonical_name=HP】 Wireless Keyboard + Mouse',desc:'Slim • Wireless',price:32000,old:42000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?w=600',stock:18,sales:64,cost:21000},
-{id:20,cat:'accessory',name:'【entity-Apple¦canonical_name=Apple】 Magic Mouse 2',desc:'Original • Rechargeable',price:98000,old:115000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=600',stock:6,sales:29,cost:75000},
+{id:19,cat:'accessory',name:' HP Wireless Keyboard + Mouse',desc:'Slim • Wireless',price:32000,old:42000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?w=600',stock:18,sales:64,cost:21000},
+{id:20,cat:'accessory',name:' 【entity-Apple¦canonical_name=Apple】 Magic Mouse 2',desc:'Original • Rechargeable',price:98000,old:115000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=600',stock:6,sales:29,cost:75000},
 {id:21,cat:'accessory',name:'Oraimo FreePods Pro',desc:'ANC • Bluetooth 5.3 • 36H',price:28000,old:35000,best:true,cond:'New',img:'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600',stock:25,sales:190,cost:18000},
-{id:22,cat:'accessory',name:'Anker 20000mAh Power Bank',desc:'Fast Charge • Type-C',price:35000,old:45000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=600',stock:22,sales:155,cost:23000}
+{id:22,cat:'accessory',name:'【entity-Anker¦canonical_name=Anker】 20000mAh Power Bank',desc:'Fast Charge • Type-C',price:35000,old:45000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=600',stock:22,sales:155,cost:23000}
 ];
 function getProducts(){let p=JSON.parse(localStorage.getItem('th_products')||'[]');if(!p.length){localStorage.setItem('th_products',JSON.stringify(DEFAULTS));return DEFAULTS;}return p;}
 function saveProducts(p){localStorage.setItem('th_products',JSON.stringify(p));}
 function getCoupons(){let c=JSON.parse(localStorage.getItem('th_coupons')||'[]');if(!c.length){c=[{code:'TECH10',discount:10},{code:'TECH5',discount:5}];localStorage.setItem('th_coupons',JSON.stringify(c));}return c;}
 function getStaff(){return JSON.parse(localStorage.getItem('th_staff')||'[]');}
-async function adminLogin(){let e=document.getElementById('adminEmail').value.trim().toLowerCase();let p=document.getElementById('adminPass').value;let staff=getStaff().find(function(s){return s.email===e&&s.pass===p});if(e===ADMIN_EMAIL){let res=await supabaseClient.auth.signInWithPassword({email:e,password:p});if(res.error){document.getElementById('adminMsg').innerText=res.error.message;return;}CURRENT_ROLE='owner';localStorage.setItem('th_admin','yes');localStorage.setItem('th_role','owner');document.getElementById('loginBox').style.display='none';document.getElementById('dash').style.display='block';loadAdmin();return;}if(staff){CURRENT_ROLE='staff';localStorage.setItem('th_admin','yes');localStorage.setItem('th_role','staff');document.getElementById('loginBox').style.display='none';document.getElementById('dash').style.display='block';loadAdmin();return;}document.getElementById('adminMsg').innerText='This email is not admin or staff.';}
+async function adminLogin(){
+let e=document.getElementById('adminEmail').value.trim().toLowerCase();
+let p=document.getElementById('adminPass').value;
+let staff=getStaff().find(function(s){return s.email===e&&s.pass===p});
+if(staff){CURRENT_ROLE='staff';localStorage.setItem('th_admin','yes');localStorage.setItem('th_role','staff');document.getElementById('loginBox').style.display='none';document.getElementById('dash').style.display='block';loadAdmin();return;}
+if(e===ADMIN_EMAIL){
+let res=await supabaseClient.auth.signInWithPassword({email:e,password:p});
+if(res.error){
+if(res.error.message.toLowerCase().includes('email not confirmed')){
+document.getElementById('adminMsg').innerText='Admin email not confirmed. Check your inbox for confirmation link, or go to Supabase > Authentication > Users > Confirm the user.';
+}else{
+document.getElementById('adminMsg').innerText=res.error.message;
+}
+return;
+}
+CURRENT_ROLE='owner';localStorage.setItem('th_admin','yes');localStorage.setItem('th_role','owner');document.getElementById('loginBox').style.display='none';document.getElementById('dash').style.display='block';loadAdmin();return;
+}
+document.getElementById('adminMsg').innerText='This email is not admin or staff.';
+}
 async function adminLogout(){await supabaseClient.auth.signOut();localStorage.removeItem('th_admin');localStorage.removeItem('th_role');location.reload();}
 async function checkAdmin(){if(localStorage.getItem('th_admin')!=='yes') return;CURRENT_ROLE=localStorage.getItem('th_role')||'owner';document.getElementById('loginBox').style.display='none';document.getElementById('dash').style.display='block';loadAdmin();}
 checkAdmin(); setInterval(loadAdmin,10000);
