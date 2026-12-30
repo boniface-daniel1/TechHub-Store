@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product - TechHub Store</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://js.paystack.co/v1/inline.js"></script>
+</head><body>
+<div class="topbar">FREE Delivery on Orders Above N500,000 | Pay on Delivery in Lagos</div>
+<header><div class="headerRow"><a href="index.html" class="logo">Tech<span>Hub</span><small>LAGOS • NIGERIA</small></a><div style="display:flex;gap:8px;align-items:center"><div class="coin" id="coinBadge">Coins 0</div><a href="wishlist.html" class="iconBtn">❤️</a><a href="cart.html" class="iconBtn">🛒 (<span id="cartCount">0</span>)</a></div></div></header>
+
+<div class="wrap">
+<a href="shop.html" style="display:inline-block;margin:14px 0;font-weight:700;color:#7c3aed;font-size:13px">← Back to Shop</a>
+<div id="productBox"></div>
+<div style="margin-top:18px"><h2 class="sectionTitle" style="font-size:20px">You May Also Like</h2><div class="underline"></div></div>
+<div id="relatedGrid" class="grid"></div>
+</div>
+
+<footer><div style="font-size:22px;font-weight:900">Tech<span style="color:#a5b4fc">Hub</span></div><p style="color:#cbd5e1;margin:8px 0">Original Phones, Laptops & Accessories in Lagos.</p><div style="margin-top:12px;display:flex;gap:14px;flex-wrap:wrap"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="cart.html">Cart</a><a href="account.html">Account</a></div></footer>
+<nav class="nav"><a href="index.html"><span>🏠</span>Home</a><a href="shop.html" class="active"><span>🛍️</span>Shop</a><a href="flash-sale.html"><span>🔥</span>Flash</a><a href="cart.html"><span>🛒</span>Cart (<span id="cartCount2">0</span>)</a><a href="account.html"><span>👤</span>Account</a></nav>
+<a class="waFloat" href="https://wa.me/2348126110125?text=Hi%20TechHub" target="_blank">💬</a>
+
+<script src="app.js"></script>
+<script>
+function renderProduct(){
+let url=new URLSearchParams(window.location.search);
+let id=parseInt(url.get('id')||'1');
+let p=getProducts().find(function(x){return x.id===id})||getProducts()[0];
+document.title=p.name+' - TechHub Store';
+let save=Math.round((1-p.price/p.old)*100);
+let html='<div style="background:#fff;border-radius:24px;overflow:hidden;border:1px solid #eef0ff"><img src="'+p.img+'" style="width:100%;height:320px;object-fit:cover"><div style="padding:18px"><span class="badge">'+p.cond+' • '+(p.stock<=2?'Only '+p.stock+' left':'In Stock')+'</span><h1 style="font-size:26px;margin:10px 0 4px">'+p.name+'</h1><p style="color:#6b7280;font-size:14px">'+p.desc+'</p><div style="font-size:13px;color:#f59e0b;margin:8px 0">⭐ 5.0 • Sold '+(p.sales||0)+' • 2,400+ Happy Customers</div><div class="price" style="font-size:28px">'+formatN(p.price)+'<span class="old">'+formatN(p.old)+'</span><span class="save">-'+save+'% OFF</span></div><p style="font-size:13px;color:#16a34a;font-weight:700">✅ You Save '+formatN(p.old-p.price)+' • 12 Months Warranty • 7 Days Return</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0"><div class="pill">💾 Storage: '+(p.storage||'-')+'</div><div class="pill">🧠 RAM: '+(p.ram||'-')+'</div><div class="pill">🔋 Battery: '+(p.battery||'-')+'</div><div class="pill">📷 Camera: '+(p.camera||'-')+'</div><div class="pill">📱 Screen: '+(p.screen||'-')+'</div><div class="pill">🛡️ Warranty: 12 Months</div></div><button class="btn btnGrad btnFull" onclick="addCart('+p.id+')">Add to Cart</button><button class="btn btnDark btnFull" style="margin-top:8px" onclick="addCart('+p.id+');window.location.href=\'cart.html\'">Buy Now →</button><button class="btn btnGhost btnFull" style="margin-top:8px" onclick="buyWhatsApp('+p.id+')">Order on WhatsApp</button><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btnGhost" style="flex:1" onclick="toggleWish('+p.id+');alert(\'Saved to Wishlist\')">❤️ Wishlist</button><button class="btn btnGhost" style="flex:1" onclick="toggleCompare('+p.id+')">⚖️ Compare</button></div></div></div>';
+document.getElementById('productBox').innerHTML=html;
+let rel=getProducts().filter(function(x){return x.cat===p.cat&&x.id!==p.id}).slice(0,4);
+document.getElementById('relatedGrid').innerHTML=rel.map(function(x){return productCard(x)}).join('');
+updateCartCount();
+}
+document.addEventListener('DOMContentLoaded',renderProduct);
+</script></body></html>
