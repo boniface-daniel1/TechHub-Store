@@ -1,43 +1,74 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin - TechHub</title><meta name="robots" content="noindex,nofollow">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>*{box-sizing:border-box;font-family:Arial}body{background:#0f172a;color:#fff;padding:16px;margin:0}input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #e2e8f0;margin:6px 0;color:#000;background:#fff}button{width:100%;padding:12px;border-radius:12px;background:#16a34a;color:#fff;border:0;font-weight:800;cursor:pointer}.card{background:#fff;color:#0f172a;border-radius:16px;padding:16px;margin:12px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#fff;color:#0f172a;padding:14px;border-radius:16px;text-align:center}.stat b{font-size:20px}.stat span{font-size:12px;color:#64748b;font-weight:700}.green{background:#dcfce7}.yellow{background:#fef9c3}.blue{background:#dbeafe}.red{background:#fee2e2}.pCard{border:1px solid #e2e8f0;border-radius:14px;padding:10px;margin:8px 0;display:flex;gap:10px;align-items:flex-start}.pCard img,.pCard video{width:80px;height:80px;object-fit:cover;border-radius:10px;background:#eee}.smallBtn{width:auto;padding:7px 12px;font-size:13px;margin:3px 2px}.editBtn{background:#0f172a}.delBtn{background:#ef4444}.hideBtn{background:#f59e0b}.modal{position:fixed;inset:0;background:#0008;z-index:100;display:none;align-items:flex-end;justify-content:center}.modal.open{display:flex}.modalBox{background:#fff;color:#000;width:100%;max-width:600px;border-radius:20px 20px 0 0;padding:18px;max-height:92vh;overflow:auto}.preview{width:100%;border-radius:12px;max-height:220px;object-fit:cover;display:none;margin-top:8px}</style></head>
-<body><h2>TechHub Admin — Professional Dashboard</h2><p style="font-size:12px;opacity:.6">Private — Only Owner and Staff</p>
-<div id="loginBox"><input id="adminEmail" placeholder="Admin or Staff Email"><input id="adminPass" type="password" placeholder="Password"><button onclick="adminLogin()">Login</button><p id="adminMsg"></p></div>
-<div id="dash" style="display:none">
-<p id="roleLabel" style="font-size:13px;font-weight:800"></p>
-<h3>Visitors</h3>
-<div class="grid"><div class="stat blue"><b id="statVisitors">0</b><br><span>Total Visitors</span></div><div class="stat green"><b id="statToday">0</b><br><span>Today</span></div><div class="stat yellow"><b id="statOnline">1</b><br><span>Online Now</span></div><div class="stat green"><b id="statPaidVisitors">0</b><br><span>Visitors Who Paid</span></div><div class="stat"><b id="statConversion">0%</b><br><span>Conversion</span></div><div class="stat"><b id="statNotPaid">0</b><br><span>Did Not Buy</span></div></div>
-<div id="ownerOnly">
-<h3>Sales and Profit</h3>
-<div class="grid"><div class="stat green"><b id="statSales">₦0</b><br><span>Total Sales</span></div><div class="stat"><b id="statOrders">0</b><br><span>Orders</span></div><div class="stat green"><b id="statProfit">₦0</b><br><span>Total Profit</span></div><div class="stat"><b id="statCost">₦0</b><br><span>Total Cost</span></div><div class="stat"><b id="statTop">-</b><br><span>Top Product</span></div><div class="stat red"><b id="statLow">0</b><br><span>Low Stock</span></div></div>
-<div class="card" style="background:#fee2e2"><h3>Low Stock Alert</h3><div id="lowStockBox"></div><button onclick="sendLowStockWhatsApp()" style="background:#25D366">Send Low Stock Alert To My WhatsApp</button></div>
-<div class="card"><h3>Daily Summary — Morning Report</h3><button onclick="generateDailySummary()" style="background:#0f172a">Generate Daily Summary</button><div id="dailySummaryBox" style="margin-top:10px;background:#f8fafc;padding:12px;border-radius:12px"></div><button onclick="sendDailySummaryWhatsApp()" style="background:#25D366;margin-top:8px">Send Summary To My WhatsApp</button></div>
-<div class="card"><h3>Sales Report</h3><button onclick="downloadReport()">Download Sales Report (CSV)</button><button onclick="downloadCustomers()" style="background:#0f172a;margin-top:8px">Download Customers List (CSV)</button></div>
-<div class="card"><h3>Business Intelligence</h3><div id="bizIntel"></div></div>
-<div class="card"><h3>Staff Management</h3><input id="staffEmail" placeholder="Staff Email"><input id="staffPass" type="password" placeholder="Staff Password"><button onclick="addStaff()">Add Staff Account</button><div id="staffList"></div></div>
-<div class="card"><h3>Referral Rewards — 25 Coins</h3><div id="referralList"></div></div>
-<div class="card"><h3>Abandoned Carts</h3><div id="abandonedList"></div></div>
-<div class="card"><h3>Customer Trust Levels</h3><div id="trustList"></div></div>
-</div>
-<div class="card"><h3>Vendor Applications — Approve / Reject</h3><p>Only approved vendors can sell. Pending vendors cannot add products.</p><div id="vendorList"></div></div>
-<div class="card"><h3>Affiliates — 3% Commission</h3><div id="affiliateList"></div><button onclick="payAffiliate()" style="background:#0f172a">Mark Affiliate Payout As Paid</button></div>
-<div class="card"><h3>Live Shopping — Schedule Live</h3><input id="liveTitle" placeholder="Live Title"><input id="liveDesc" placeholder="Description"><input id="liveLink" placeholder="TikTok / YouTube Live Link"><input id="liveCode" placeholder="Live Discount Code"><button onclick="saveLive()">Go Live / Schedule Live</button><button onclick="endLive()" style="background:#ef4444;margin-top:8px">End Live</button></div>
-<div class="card"><h3>Pre-Orders</h3><div id="preorderAdminList"></div></div>
-<div class="card"><h3>Trade-In Pickups & Repairs</h3><div id="tradeRepairList"></div></div>
-<div class="card"><h3>Broadcast Message</h3><input id="broadcastText" placeholder="e.g New iPhone 15 just arrived"><button onclick="saveBroadcast()">Publish Broadcast</button><button onclick="clearBroadcast()" style="background:#ef4444;margin-top:8px">Clear Broadcast</button></div>
-<div class="card"><h3>Banner Manager</h3><input id="bannerTitle" placeholder="Hero Title"><input id="bannerSub" placeholder="Hero Sub Text"><input id="bannerFlash" placeholder="Flash Sale Text"><input id="bannerCode" placeholder="Flash Coupon Code"><input id="bannerTop" placeholder="Top Bar Text"><button onclick="saveBanner()">Save Banner</button></div>
-<div id="ownerCoupons" class="card"><h3>Coupons Manager</h3><input id="couponCode" placeholder="Code e.g SALLAH20"><input id="couponDisc" type="number" placeholder="Discount %"><button onclick="addCoupon()">Create Coupon</button><div id="couponList"></div></div>
-<div class="card"><h3>Live Chat Inbox</h3><div id="chatInbox"></div><input id="chatReplyText" placeholder="Type reply..."><button onclick="sendChatReply()">Send Reply To Customer</button></div>
-<div class="card"><h3>WhatsApp Order Inbox</h3><div id="waList"></div></div>
-<div class="card"><h3>Bulk Order Requests</h3><div id="bulkList"></div></div>
-<div id="ownerCustomers" class="card"><h3>Customers List</h3><div id="custList"></div></div>
-<div class="card"><h3>QR Code For Your Shop</h3><img id="adminQr" style="width:200px;height:200px;border:1px solid #e2e8f0;border-radius:12px"><br><button onclick="window.print()">Print QR Code</button></div>
-<div class="card"><h3>WhatsApp Status Image Generator</h3><select id="statusProduct"></select><button onclick="generateStatusImage()">Generate Status Image</button><canvas id="statusCanvas" width="600" height="800" style="width:100%;max-width:300px;border:1px solid #e2e8f0;border-radius:12px;margin-top:10px;display:none"></canvas><br><button onclick="downloadStatusImage()" style="background:#0f172a;margin-top:8px">Download Status Image</button></div>
-<div class="card"><h3>Physical Shop — Stock Sync</h3><select id="shopSoldProduct"></select><input id="shopSoldQty" type="number" placeholder="Quantity sold in shop"><button onclick="syncShopSale()" style="background:#ef4444">Record Shop Sale — Reduce Online Stock</button></div>
-<div class="card"><h3>Orders — Assign Rider</h3><div id="orderList"></div></div>
-<div class="card"><h3>Add Product — Upload From Phone</h3><input id="newName" placeholder="Product Name"><input id="newPrice" type="number" placeholder="Selling Price"><input id="newCost" type="number" placeholder="Cost Price"><input id="newOld" type="number" placeholder="Old Price"><input id="newDesc" placeholder="Description"><input id="newStock" type="number" placeholder="Stock"><select id="newCat"><option value="ios">iPhone</option><option value="android">Android</option><option value="laptop">Laptop</option><option value="pc">PC</option><option value="accessory">Accessory</option></select><select id="newCond"><option>New</option><option>UK Used</option></select><label>Product Image — From Phone</label><input type="file" id="newImageFile" accept="image/*" onchange="previewFile(this,'newImgPreview','newImg')"><img id="newImgPreview" class="preview"><input id="newImg" placeholder="Or paste Image URL"><label>Product Video — From Phone</label><input type="file" id="newVideoFile" accept="video/*" onchange="previewFile(this,'newVideoPreview','newVideo')"><video id="newVideoPreview" class="preview" controls></video><input id="newVideo" placeholder="Or paste Video URL"><button onclick="addProduct()">Add Product</button></div>
-<div class="card"><h3>All Products — Tap Edit</h3><input id="searchProd" placeholder="Search product..." oninput="loadAdmin()"><div id="stockList"></div></div>
-<button onclick="location.href='index.html'" style="background:#fff;color:#000">Back to Store</button><button onclick="adminLogout()" style="background:#fee2e2;color:#000;margin-top:8px">Logout</button></div>
-<div id="editModal" class="modal" onclick="if(event.target===this)closeEdit()"><div class="modalBox"><h3>Edit Product</h3><input type="hidden" id="editId"><input id="editName" placeholder="Product Name"><input id="editPrice" type="number" placeholder="Selling Price"><input id="editCost" type="number" placeholder="Cost Price"><input id="editOld" type="number" placeholder="Old Price"><input id="editDesc" placeholder="Description"><input id="editStock" type="number" placeholder="Stock"><select id="editCat"><option value="ios">iPhone</option><option value="android">Android</option><option value="laptop">Laptop</option><option value="pc">PC</option><option value="accessory">Accessory</option></select><select id="editCond"><option>New</option><option>UK Used</option></select><label>Change Image</label><input type="file" id="editImageFile" accept="image/*" onchange="previewFile(this,'editImgPreview','editImg')"><img id="editImgPreview" class="preview"><input id="editImg" placeholder="Image URL"><label>Change Video</label><input type="file" id="editVideoFile" accept="video/*" onchange="previewFile(this,'editVideoPreview','editVideo')"><video id="editVideoPreview" class="preview" controls></video><input id="editVideo" placeholder="Video URL"><label><input type="checkbox" id="editBest" style="width:auto"> Show as BEST</label><br><label><input type="checkbox" id="editHidden" style="width:auto"> Hide from store</label><br><label><input type="checkbox" id="editPriceDrop" style="width:auto"> Mark as PRICE DROPPED</label><br><label><input type="checkbox" id="editPreorder" style="width:auto"> Mark as Pre-Order Product</label><button onclick="saveEdit()">Save Changes</button><button onclick="closeEdit()" style="background:#e2e8f0;color:#000;margin-top:8px">Cancel</button></div></div>
-<div id="riderModal" class="modal" onclick="if(event.target===this)closeRider()"><div class="modalBox"><h3>Assign Rider</h3><input type="hidden" id="riderOrderIdx"><input id="riderName" placeholder="Rider Full Name"><input id="riderPhone" placeholder="Rider Phone"><button onclick="saveRider()">Save Rider</button><button onclick="closeRider()" style="background:#e2e8f0;color:#000;margin-top:8px">Cancel</button></div></div>
-<script src="admin-dashboard.js"></script></body></html>
+/* TechHub Pro Design - Like GadgetHub - Blue + Purple */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#2563eb;--purple:#7c3aed;--grad:linear-gradient(135deg,#2563eb,#7c3aed);--red:#ef4444;--green:#16a34a;--bg:#f6f6ff;--card:#ffffff;--text:#111827;--muted:#6b7280;--border:#eef0ff;--radius:20px}
+body{font-family:'Inter',system-ui,Arial,sans-serif;background:var(--bg);color:var(--text);padding-bottom:90px}
+a{color:inherit;text-decoration:none}
+.topbar{background:#0f172a;color:#fff;font-size:12px;text-align:center;padding:9px 12px;font-weight:600}
+header{background:#fff;position:sticky;top:0;z-index:50;box-shadow:0 1px 12px rgba(0,0,0,.06);padding:12px 16px}
+.headerRow{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:900;line-height:1}.logo span{color:var(--purple)}.logo small{display:block;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:1.5px;margin-top:3px}
+.coin{background:#f0fdf4;border:1px solid #bbf7d0;padding:7px 12px;border-radius:20px;font-weight:800;font-size:12px;color:#166534}
+.iconBtn{background:#f3f4ff;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;border:0;cursor:pointer}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.hero{margin:16px auto;background:linear-gradient(135deg,#0f172a,#1e40af 50%,#7c3aed);color:#fff;border-radius:28px;padding:28px 22px}
+.hero h1{font-size:32px;line-height:1.1;margin:10px 0}.hero h1 span{color:#a5b4fc}
+.hero p{color:#cbd5e1;font-size:14px;line-height:1.6;max-width:520px}
+.btn{border:0;cursor:pointer;font-weight:800;border-radius:999px;padding:14px 22px;font-size:14px}
+.btnGrad{background:var(--grad);color:#fff;box-shadow:0 8px 20px rgba(124,58,237,.3)}
+.btnWhite{background:#fff;color:#111827}
+.btnDark{background:#111827;color:#fff}
+.btnGhost{background:#fff;border:1px solid #e5e7eb;color:#111827}
+.btnFull{width:100%;text-align:center;display:block}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800}
+.pillActive{background:var(--grad);color:#fff;border-color:transparent}
+.sectionTitle{font-size:26px;font-weight:900;letter-spacing:-.5px;line-height:1.1}
+.sectionSub{color:var(--muted);font-size:14px;margin-top:6px}
+.underline{width:48px;height:5px;background:var(--grad);border-radius:999px;margin-top:8px}
+.catRow{display:flex;gap:8px;overflow-x:auto;padding:14px 0;white-space:nowrap;scrollbar-width:none}
+.catRow::-webkit-scrollbar{display:none}
+.catBtn{background:#fff;border:1px solid var(--border);padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer;white-space:nowrap}
+.catBtn.active{background:var(--grad);color:#fff;border-color:transparent}
+.searchBar{display:flex;gap:8px;background:#fff;border:1px solid var(--border);border-radius:16px;padding:8px}
+.searchBar input{border:0;outline:none;flex:1;font-size:14px;padding:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:12px 0}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border-radius:22px;overflow:hidden;border:1px solid var(--border);box-shadow:0 2px 16px rgba(0,0,0,.04);display:flex;flex-direction:column}
+.card img{width:100%;height:200px;object-fit:cover;cursor:pointer;background:#f1f5f9}
+.cardBody{padding:14px;display:flex;flex-direction:column;flex:1}
+.badge{font-size:11px;background:#dcfce7;color:#166534;padding:5px 9px;border-radius:999px;font-weight:800;align-self:flex-start}
+.price{font-size:18px;font-weight:900;margin:8px 0}.old{font-size:13px;color:#94a3b8;text-decoration:line-through;margin-left:6px}
+.save{font-size:11px;background:#fef2f2;color:#dc2626;padding:4px 8px;border-radius:999px;font-weight:800;margin-left:6px}
+.addBtn{background:var(--grad);color:#fff;border:0;padding:12px;border-radius:12px;font-weight:800;width:100%;cursor:pointer}
+.waBtn{background:#fff;border:1px solid #e5e7eb;padding:11px;border-radius:12px;font-weight:700;width:100%;margin-top:8px;cursor:pointer}
+.flashBanner{background:linear-gradient(135deg,#4f46e5,#7c3aed 50%,#ef4444);color:#fff;border-radius:24px;padding:20px;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.flashTime{background:#fff;color:#111827;border-radius:12px;padding:8px 10px;text-align:center;min-width:58px}.flashTime b{font-size:20px;display:block}
+.flashRow{display:flex;gap:6px;margin-top:10px}
+.horCard{background:#fff;border-radius:20px;padding:12px;display:flex;gap:12px;border:1px solid var(--border);margin:12px 0;align-items:center}
+.horCard img{width:110px;height:110px;object-fit:cover;border-radius:16px;background:#eef2ff}
+.horCard .info{flex:1;min-width:0}
+.progress{height:8px;background:#fee2e2;border-radius:999px;overflow:hidden;margin:8px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,#ef4444,#f97316);border-radius:999px}
+.box{background:#fff;border-radius:22px;padding:18px;border:1px solid var(--border);margin:14px 0}
+input,select,textarea{width:100%;padding:13px 14px;border:1px solid #e5e7eb;border-radius:14px;background:#fff;font-size:14px;margin:6px 0;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--purple)}
+label{font-size:13px;font-weight:700}
+.compareGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vs{width:52px;height:52px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;margin:0 auto;box-shadow:0 8px 20px rgba(124,58,237,.35)}
+.specRow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:12px 0;border-bottom:1px solid #f3f4f6;font-size:13px;align-items:center}
+.specRow b{font-size:13px}
+.better{font-size:11px;background:#dbeafe;color:#1e40af;padding:4px 8px;border-radius:999px;font-weight:800}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 6px 14px;border-top:1px solid #eef0ff;z-index:60;font-size:11px;font-weight:700}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted)}
+.nav a.active{color:var(--purple)}
+.nav a span{font-size:20px}
+footer{background:#0f172a;color:#fff;border-radius:24px;padding:24px;margin:20px 16px;font-size:13px;line-height:1.7}
+footer a{color:#cbd5e1}
+.waFloat{position:fixed;bottom:145px;right:14px;background:#25D366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;z-index:99;text-decoration:none;box-shadow:0 8px 20px rgba(37,211,102,.4)}
+.chatFloat{position:fixed;bottom:80px;right:14px;background:#111827;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;z-index:99;cursor:pointer;border:0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;display:none;align-items:flex-end;justify-content:center}.modal.open{display:flex}.modalBox{background:#fff;width:100%;max-width:600px;border-radius:24px 24px 0 0;padding:20px;max-height:90vh;overflow:auto}
+.loginGate{position:fixed;inset:0;background:#0f172a;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}.loginBox{background:#fff;width:100%;max-width:420px;border-radius:24px;padding:26px;text-align:center}
+.statGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:700px){.statGrid{grid-template-columns:1fr 1fr}}
+.stat{background:#fff;border-radius:18px;padding:14px;border:1px solid var(--border);min-width:0;overflow:hidden}
+.stat b{font-size:18px;display:block;word-break:break-word;line-height:1.2}
+.stat span{font-size:11px;color:var(--muted);font-weight:700}
+.adminTab{display:flex;gap:8px;overflow-x:auto;padding:10px 0}
