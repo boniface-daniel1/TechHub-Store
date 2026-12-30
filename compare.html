@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare Products - TechHub Store</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://js.paystack.co/v1/inline.js"></script>
+</head><body>
+<div class="topbar">Compare 2 Products Side By Side | Pay on Delivery in Lagos</div>
+<header><div class="headerRow"><a href="index.html" class="logo">Tech<span>Hub</span><small>LAGOS • NIGERIA</small></a><div style="display:flex;gap:8px;align-items:center"><div class="coin" id="coinBadge">Coins 0</div><a href="cart.html" class="iconBtn">🛒 (<span id="cartCount">0</span>)</a></div></div></header>
+
+<div class="wrap">
+<div style="margin-top:14px"><h1 class="sectionTitle">Compare Products</h1><p class="sectionSub">Pick 2 products and see which one is better for you.</p><div class="underline"></div></div>
+
+<div class="box"><h3>Choose 2 Products</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px"><select id="compA" onchange="renderCompare()"></select><select id="compB" onchange="renderCompare()"></select></div><button class="btn btnGhost btnFull" style="margin-top:10px" onclick="clearCompareSel()">Clear Compare</button></div>
+
+<div id="compareBox"></div>
+<div id="emptyCompare" style="display:none;text-align:center;padding:30px;background:#fff;border-radius:20px"><p style="font-size:40px">⚖️</p><h3>No products to compare yet</h3><p style="color:#6b7280;font-size:13px">Go to Shop, tap "＋ Compare" on any 2 products, then come back here.</p><a href="shop.html" class="btn btnGrad" style="display:inline-block;margin-top:12px">Go to Shop</a></div>
+</div>
+
+<footer><div style="font-size:22px;font-weight:900">Tech<span style="color:#a5b4fc">Hub</span></div><p style="color:#cbd5e1;margin:8px 0">Original Phones, Laptops & Accessories in Lagos.</p><div style="margin-top:12px;display:flex;gap:14px;flex-wrap:wrap"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="cart.html">Cart</a><a href="account.html">Account</a></div></footer>
+<nav class="nav"><a href="index.html"><span>🏠</span>Home</a><a href="shop.html"><span>🛍️</span>Shop</a><a href="flash-sale.html"><span>🔥</span>Flash</a><a href="cart.html"><span>🛒</span>Cart (<span id="cartCount2">0</span>)</a><a href="account.html"><span>👤</span>Account</a></nav>
+<a class="waFloat" href="https://wa.me/2348126110125?text=Hi%20TechHub" target="_blank">💬</a>
+
+<script src="app.js"></script>
+<script>
+function clearCompareSel(){localStorage.setItem('th_compare',JSON.stringify([]));location.reload();}
+function renderCompare(){
+let all=getProducts();
+let selA=document.getElementById('compA');let selB=document.getElementById('compB');
+if(!selA.options.length){for(let i=0;i<all.length;i++){let o1=document.createElement('option');o1.value=all[i].id;o1.text=all[i].name+' — '+formatN(all[i].price);selA.appendChild(o1);let o2=document.createElement('option');o2.value=all[i].id;o2.text=all[i].name+' — '+formatN(all[i].price);selB.appendChild(o2);}let saved=getCompare();if(saved.length>=1) selA.value=saved[0];if(saved.length>=2) selB.value=saved[1];else selB.value=all[1]?all[1].id:all[0].id;}
+let a=all.find(function(x){return x.id===parseInt(selA.value)});let b=all.find(function(x){return x.id===parseInt(selB.value)});
+if(!a||!b||a.id===b.id){document.getElementById('compareBox').innerHTML='<p style="text-align:center;padding:20px;background:#fff;border-radius:16px">Please choose 2 different products.</p>';document.getElementById('emptyCompare').style.display='none';return;}
+document.getElementById('emptyCompare').style.display='none';
+let cheaper=a.price<b.price?a:b;let betterBattery=(parseInt(a.battery)||0)>=(parseInt(b.battery)||0)?a:b;
+let html='<div class="compareGrid"><div class="card"><img src="'+a.img+'" onclick="openProduct('+a.id+')"><div class="cardBody"><h3>'+a.name+'</h3><p style="font-size:12px;color:#6b7280">'+a.desc+'</p><div class="price">'+formatN(a.price)+'</div><button class="btn btnGrad btnFull" onclick="addCart('+a.id+')">Add to Cart</button></div></div><div class="card"><img src="'+b.img+'" onclick="openProduct('+b.id+')"><div class="cardBody"><h3>'+b.name+'</h3><p style="font-size:12px;color:#6b7280">'+b.desc+'</p><div class="price">'+formatN(b.price)+'</div><button class="btn btnGrad btnFull" onclick="addCart('+b.id+')">Add to Cart</button></div></div></div><div style="text-align:center;margin:-8px 0 12px"><div class="vs">VS</div></div>';
+let rows=[['Price',formatN(a.price),formatN(b.price),cheaper===a?'A cheaper':'B cheaper'],['Condition',a.cond,b.cond,''],['Storage',a.storage||'-',b.storage||'',''],['RAM',a.ram||'-',b.ram||'',''],['Battery',a.battery||'-',b.battery||'',betterBattery===a?'A better':'B better'],['Camera',a.camera||'-',b.camera||'',''],['Screen',a.screen||'-',b.screen||'',''],['Stock',a.stock+' left',b.stock+' left',''],['Warranty','12 Months','12 Months','']];
+html+='<div class="box"><h3>Specification Comparison</h3>';
+for(let i=0;i<rows.length;i++){
+html+='<div class="specRow"><div><b>'+rows[i][0]+'</b><br><span style="color:#111827">'+rows[i][1]+'</span>'+(rows[i][3]==='A cheaper'||rows[i][3]==='A better'?'<br><span class="better">✓ Better</span>':'')+'</div><div style="text-align:center;color:#9ca3af;font-weight:800">'+rows[i][0]+'</div><div style="text-align:right"><b style="display:none">'+rows[i][0]+'</b><br><span style="color:#111827">'+rows[i][2]+'</span>'+(rows[i][3]==='B cheaper'||rows[i][3]==='B better'?'<br><span class="better">✓ Better</span>':'')+'</div></div>';
+}
+html+='</div>';
+html+='<div class="box" style="text-align:center;background:#f0fdf4;border-color:#bbf7d0"><h3>🏆 Our Recommendation</h3><p style="font-size:14px;margin-top:8px">If you want cheaper: <b>'+cheaper.name+'</b> — '+formatN(cheaper.price)+'<br>If you want better battery: <b>'+betterBattery.name+'</b></p><a href="https://wa.me/2348126110125?text='+encodeURIComponent('Hi TechHub, I am confused between '+a.name+' and '+b.name+'. Which one should I buy?')+'" target="_blank" class="btn btnDark" style="display:block;margin-top:12px">Ask Us on WhatsApp — Which One?</a></div>';
+document.getElementById('compareBox').innerHTML=html;
+updateCartCount();
+}
+document.addEventListener('DOMContentLoaded',renderCompare);
+</script></body></html>
