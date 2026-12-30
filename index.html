@@ -28,31 +28,44 @@ footer{margin:12px 16px;background:#0f172a;color:#fff;padding:18px;border-radius
 .flash{background:#ef4444;color:#fff;margin:12px 16px;padding:14px;border-radius:16px;text-align:center;font-weight:800}
 .waFloat{position:fixed;bottom:80px;right:14px;background:#25D366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;z-index:99;box-shadow:0 4px 14px #0003;text-decoration:none}
 .modal{position:fixed;inset:0;background:#0008;z-index:100;display:none;align-items:flex-end;justify-content:center}.modal.open{display:flex}.modalBox{background:#fff;width:100%;max-width:600px;border-radius:20px 20px 0 0;padding:18px;max-height:90vh;overflow:auto;color:#0f172a}
+#loginGate{position:fixed;inset:0;background:#0f172a;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}#loginGateBox{background:#fff;width:100%;max-width:420px;border-radius:20px;padding:22px;color:#0f172a;text-align:center}
 </style></head><body>
-<div class="topbar">FREE Delivery on Orders Above N500,000 | Pay on Delivery in Lagos | 7 Days Return</div>
+<!-- LOGIN GATE - MUST LOGIN BEFORE OPEN APP -->
+<div id="loginGate"><div id="loginGateBox">
+<div style="font-size:32px;font-weight:900">Tech<span style="color:#16a34a">Hub</span></div><p style="color:#64748b;font-size:13px">LAGOS • NIGERIA</p>
+<h2 style="margin:8px 0">Welcome 👋</h2><p style="font-size:13px;color:#64748b">Login or Create Account to enter store. Your orders & coins go save for your account.</p>
+<input id="gateName" placeholder="Your Full Name"><input id="gateEmail" placeholder="Email Address"><input id="gatePass" type="password" placeholder="Password"><input id="gateBirthday" type="date">
+<button class="payBtn" onclick="gateLogin()">Login / Sign Up</button>
+<p style="font-weight:800;margin:14px 0 8px">Or</p>
+<button onclick="realSocialLogin('google')" style="width:100%;background:#fff;border:1px solid #e2e8f0;padding:13px;border-radius:12px;font-weight:800">Continue with Google</button>
+<p id="gateMsg" style="color:#ef4444;font-size:13px"></p>
+<p style="font-size:12px;color:#64748b">By continuing you agree to our terms. 100% Original • Pay on Delivery</p>
+</div></div>
+
+<div class="topbar" id="topbarText">FREE Delivery on Orders Above N500,000 | Pay on Delivery in Lagos | 7 Days Return</div>
 <header><div class="logo">Tech<span>Hub</span><small>LAGOS • NIGERIA</small></div><div class="coin" id="coinBadge">Coins 0</div></header>
 <div id="page-home" class="page active">
-<div class="hero"><p style="margin:0;color:#4ade80;font-weight:800;font-size:12px">VERIFIED SELLER • 100% ORIGINAL</p><h1>Original Phones<br><span>& Laptops</span> — Pay on Delivery.</h1><p>UK Used & Brand New. Tested, Sealed, Warranty. Order on WhatsApp in 30 seconds.</p><button class="heroBtn" onclick="document.getElementById('searchInput').focus()">Shop Best Sellers</button></div>
-<div class="flash">🔥 FLASH SALE ENDS IN <span id="flashTimer">02:00:00</span> — Extra 10% OFF with code <b>TECH10</b></div>
-<div class="trust"><span>7 Days Return</span><span>12 Months Warranty</span><span>Live WhatsApp Support</span><span>4.9 • 2,400+ Reviews</span></div>
-<div class="search"><input id="searchInput" placeholder="Search iPhone, 【entity-Samsung¦canonical_name=Samsung】, 【entity-HP¦canonical_name=HP】, Mouse..." oninput="render()"><select id="filterCond" onchange="render()"><option value="">All Condition</option><option>New</option><option>UK Used</option></select><select id="filterPrice" onchange="render()"><option value="">All Prices</option><option value="0-300000">Under ₦300k</option><option value="300000-600000">₦300k - ₦600k</option><option value="600000-1000000">₦600k - ₦1m</option><option value="1000000-99999999">Above ₦1m</option></select></div>
+<div class="hero"><p style="margin:0;color:#4ade80;font-weight:800;font-size:12px">VERIFIED SELLER • 100% ORIGINAL</p><h1 id="heroTitle">Original Phones<br><span>& Laptops</span> — Pay on Delivery.</h1><p id="heroSub">UK Used & Brand New. Tested, Sealed, Warranty. Order on 【entity-WhatsApp¦canonical_name=WhatsApp】 in 30 seconds.</p><button class="heroBtn" onclick="document.getElementById('searchInput').focus()">Shop Best Sellers</button></div>
+<div class="flash">🔥 <span id="flashText">FLASH SALE ENDS IN</span> <span id="flashTimer">02:00:00</span> — Extra 10% OFF with code <b id="flashCode">TECH10</b></div>
+<div class="trust"><span>7 Days Return</span><span>12 Months Warranty</span><span>Live 【entity-WhatsApp¦canonical_name=WhatsApp】 Support</span><span>4.9 • 2,400+ Reviews</span></div>
+<div class="search"><input id="searchInput" placeholder="Search iPhone, Samsung, 【entity-HP¦canonical_name=HP】, Mouse..." oninput="render()"><select id="filterCond" onchange="render()"><option value="">All Condition</option><option>New</option><option>UK Used</option></select><select id="filterPrice" onchange="render()"><option value="">All Prices</option><option value="0-300000">Under ₦300k</option><option value="300000-600000">₦300k - ₦600k</option><option value="600000-1000000">₦600k - ₦1m</option><option value="1000000-99999999">Above ₦1m</option></select></div>
 <div class="cat"><button class="active" onclick="setCat('all',this)">All</button><button onclick="setCat('ios',this)">iPhone</button><button onclick="setCat('android',this)">Android</button><button onclick="setCat('laptop',this)">Laptop</button><button onclick="setCat('pc',this)">PC</button><button onclick="setCat('accessory',this)">Accessories</button></div>
 <div style="padding:4px 16px;display:flex;justify-content:space-between"><h3 style="margin:0">Best Sellers</h3><span id="recentlyViewed" style="font-size:12px;color:#64748b"></span></div>
 <div id="productGrid" class="grid"></div>
 <div id="alsoBoughtBox"></div>
-<div class="checkBox"><h3>Trade-In Calculator</h3><select id="tradePhone"><option>iPhone 12 - Good</option><option>iPhone 13 - Good</option><option> 【entity-Samsung¦canonical_name=Samsung】 S21 - Good</option><option>iPhone 11 - Fair</option></select><button class="payBtn" onclick="calcTrade()">Check My Trade-In Price</button><p id="tradeResult"></p></div>
+<div class="checkBox"><h3>Trade-In Calculator</h3><select id="tradePhone"><option>iPhone 12 - Good</option><option>iPhone 13 - Good</option><option> Samsung S21 - Good</option><option>iPhone 11 - Fair</option></select><button class="payBtn" onclick="calcTrade()">Check My Trade-In Price</button><p id="tradeResult"></p></div>
 <div class="checkBox"><h3>Pay Small Small Calculator</h3><input id="installPrice" type="number" placeholder="e.g 620000"><select id="installWeeks"><option value="2">2 Weeks</option><option value="4">4 Weeks</option><option value="6">6 Weeks</option></select><button class="payBtn" onclick="calcInstall()">Calculate Weekly</button><p id="installResult"></p></div>
 <div class="checkBox"><h3>Delivery Checker</h3><select id="deliveryArea"><option>Lekki - N2,500 / 1 Day</option><option>Ikeja - N2,000 / Same Day</option><option>Ikorodu - N2,000 / Same Day</option><option>Ibadan - N3,000 / 1 Day</option><option>Abuja - N4,000 / 2 Days</option><option>Port Harcourt - N4,500 / 2 Days</option></select><p style="font-size:13px">Pay on Delivery Available in Lagos</p></div>
 <div class="checkBox"><h3>Reviews</h3><div id="reviewList"></div><input id="revName" placeholder="Your Name"><textarea id="revText" placeholder="Write your review..."></textarea><button class="ghost" onclick="addReview()">Post Review</button></div>
 <div class="checkBox"><h3>Daily Check-In + Loyalty</h3><p id="loyaltyInfo">Level: Bronze</p><button class="ghost" onclick="dailyCheckin()">Claim 50 Coins Today</button></div>
 <div class="checkBox"><h3>Bundle Deal + Pay Small Small</h3><p>Phone + Charger + Case = Save N15,000 • Pay N20k weekly x 4 weeks at checkout</p></div>
-<div class="checkBox"><h3>About TechHub</h3><p>We sell 100% Original Phones, Laptops & Accessories in Lagos. Visit us: <b>Shop 12, Computer Village, Ikeja, Lagos</b><br>Open: Mon-Sat 9am - 7pm<br>WhatsApp: +234 812 611 0125<br><a href="https://maps.google.com/?q=Computer+Village+Ikeja" target="_blank">View on Google Map</a></p></div>
+<div class="checkBox"><h3>About TechHub</h3><p>We sell 100% Original Phones, Laptops & Accessories in Lagos. Visit us: <b>Shop 12, Computer Village, Ikeja, Lagos</b><br>Open: Mon-Sat 9am - 7pm<br>【entity-WhatsApp¦canonical_name=WhatsApp】: +234 812 611 0125<br><a href="https://maps.google.com/?q=Computer+Village+Ikeja" target="_blank">View on Google Map</a></p></div>
 </div>
-<div id="page-cart" class="page"><h2 style="padding:0 16px">Cart</h2><div id="cartBox" class="checkBox"></div><div class="checkBox"><h3>Checkout</h3><input id="oName" placeholder="Your Full Name"><input id="oPhone" placeholder="Phone Number"><input id="oEmail" placeholder="Email for Paystack"><textarea id="oAddress" placeholder="Delivery Address"></textarea><input id="promoCode" placeholder="Promo Code e.g TECH10"><button class="ghost" onclick="applyPromo()">Apply Promo</button><p id="promoMsg"></p><select id="payMethod"><option>Paystack - Card / Transfer</option><option>Pay on Delivery</option><option>Installment - Pay Small Small</option><option>WhatsApp Order</option></select><button class="payBtn" onclick="checkout()">Pay Now / Order on WhatsApp</button><p id="checkoutMsg"></p></div><div class="checkBox"><h3>Order Tracking</h3><input id="trackId" placeholder="Order ID e.g TH-1234"><button class="ghost" onclick="trackOrder()">Track Order</button><p id="trackResult"></p><div id="trackBar"></div></div></div>
+<div id="page-cart" class="page"><h2 style="padding:0 16px">Cart</h2><div id="cartBox" class="checkBox"></div><div class="checkBox"><h3>Checkout</h3><input id="oName" placeholder="Your Full Name"><input id="oPhone" placeholder="Phone Number"><input id="oEmail" placeholder="Email for Paystack"><textarea id="oAddress" placeholder="Delivery Address"></textarea><input id="promoCode" placeholder="Promo Code e.g TECH10"><button class="ghost" onclick="applyPromo()">Apply Promo</button><p id="promoMsg"></p><select id="payMethod"><option>Paystack - Card / Transfer</option><option>Pay on Delivery</option><option>Installment - Pay Small Small</option><option>【entity-WhatsApp¦canonical_name=WhatsApp】 Order</option></select><button class="payBtn" onclick="checkout()">Pay Now / Order on 【entity-WhatsApp¦canonical_name=WhatsApp】</button><p id="checkoutMsg"></p></div><div class="checkBox"><h3>Order Tracking</h3><input id="trackId" placeholder="Order ID e.g TH-1234"><button class="ghost" onclick="trackOrder()">Track Order</button><p id="trackResult"></p><div id="trackBar"></div></div></div>
 <div id="page-wishlist" class="page"><h2 style="padding:0 16px">Wishlist</h2><div id="wishBox" class="grid"></div></div>
-<div id="page-login" class="page"><h2 style="padding:0 16px">Login / Create Account</h2><div class="checkBox"><input id="loginName" placeholder="Your Full Name"><input id="loginEmail" placeholder="Email Address"><input id="loginPass" type="password" placeholder="Password"><input id="birthday" type="date"><button class="payBtn" onclick="doEmailLogin()">Login / Sign Up with Email</button><p style="text-align:center;font-weight:800">Or Login With</p><button onclick="realSocialLogin('google')" style="width:100%;background:#fff;border:1px solid #e2e8f0;padding:13px;border-radius:12px;font-weight:800;margin:5px 0">Continue with Google</button><button onclick="realSocialLogin('guest')" style="width:100%;background:#fff;border:1px dashed #94a3b8;padding:13px;border-radius:12px;font-weight:800">Continue as Guest</button><p id="loginMsg"></p></div><div class="checkBox"><h3>My Account</h3><p id="accountInfo">Not logged in yet.</p><p id="referralBox" style="font-size:12px"></p><button onclick="realLogout()" style="background:#fee2e2;padding:10px 14px;border-radius:10px;font-weight:800;border:0">Logout</button></div></div>
-<div style="padding:0 16px"><footer><b>TechHub Store</b> • Lagos, Nigeria<br>WhatsApp: +234 812 611 0125<br>Pay on Delivery • Bank Transfer • Paystack<br>© 2026 TechHub Store. All rights reserved.</footer></div>
-<nav class="nav"><span onclick="showPage('home')">🏠 Home</span><span onclick="showPage('cart')">🛒 Cart (<span id="cartCount">0</span>)</span><span onclick="showPage('wishlist')">❤️ Wishlist</span><span onclick="showPage('login')">👤 Login</span></nav>
+<div id="page-login" class="page"><h2 style="padding:0 16px">My Account</h2><div class="checkBox"><p id="accountInfo">Not logged in yet.</p><p id="referralBox" style="font-size:12px"></p><button onclick="realLogout()" style="background:#fee2e2;padding:10px 14px;border-radius:10px;font-weight:800;border:0">Logout</button></div></div>
+<div style="padding:0 16px"><footer><b>TechHub Store</b> • Lagos, Nigeria<br>【entity-WhatsApp¦canonical_name=WhatsApp】: +234 812 611 0125<br>Pay on Delivery • Bank Transfer • Paystack<br>© 2026 TechHub Store. All rights reserved.</footer></div>
+<nav class="nav"><span onclick="showPage('home')">🏠 Home</span><span onclick="showPage('cart')">🛒 Cart (<span id="cartCount">0</span>)</span><span onclick="showPage('wishlist')">❤️ Wishlist</span><span onclick="showPage('login')">👤 Account</span></nav>
 <a class="waFloat" href="https://wa.me/2348126110125?text=Hi%20TechHub%2C%20I%20want%20to%20buy" target="_blank">💬</a>
 <div id="productModal" class="modal" onclick="if(event.target===this)closeModal()"><div class="modalBox" id="modalContent"></div></div>
 <script>
@@ -72,32 +85,41 @@ function trackAnalytics(eventType){
 }
 trackAnalytics('visit');
 setInterval(()=>{localStorage.setItem('th_last_seen',Date.now().toString())},30000);
+function getCoupons(){let c=JSON.parse(localStorage.getItem('th_coupons')||'[]'); if(!c.length){c=[{code:'TECH10',discount:10},{code:'TECH5',discount:5}]; localStorage.setItem('th_coupons',JSON.stringify(c));} return c;}
+function getBanner(){return JSON.parse(localStorage.getItem('th_banner')||'{"title":"Original Phones<br><span>& Laptops</span> — Pay on Delivery.","sub":"UK Used & Brand New. Tested, Sealed, Warranty. Order on 【entity-WhatsApp¦canonical_name=WhatsApp】 in 30 seconds.","flash":"FLASH SALE ENDS IN","code":"TECH10","top":"FREE Delivery on Orders Above N500,000 | Pay on Delivery in Lagos | 7 Days Return"}');}
+function applyBanner(){let b=getBanner(); document.getElementById('heroTitle').innerHTML=b.title; document.getElementById('heroSub').innerText=b.sub; document.getElementById('flashText').innerText=b.flash; document.getElementById('flashCode').innerText=b.code; document.getElementById('topbarText').innerText=b.top;}
+function saveCustomer(email,name){
+  let list=JSON.parse(localStorage.getItem('th_customers')||'[]');
+  if(email && !list.find(function(x){return x.email===email})){list.push({email:email,name:name||'',date:new Date().toLocaleDateString(),orders:0}); localStorage.setItem('th_customers',JSON.stringify(list));}
+  let idx=list.findIndex(function(x){return x.email===email}); if(idx>=0){list[idx].orders=(list[idx].orders||0)+0; localStorage.setItem('th_customers',JSON.stringify(list));}
+}
 let defaultProducts = [
-{id:1,cat:'ios',name:'iPhone 15',desc:'128GB • Super Retina • USB-C',price:1150000,old:1290000,best:true,cond:'New',img:'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600',stock:6,sales:98},
-{id:2,cat:'ios',name:'iPhone 16 Pro Max',desc:'256GB • Titanium • A18 Pro',price:1980000,old:2150000,best:true,cond:'New',img:'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=600',stock:3,sales:64},
-{id:3,cat:'ios',name:'iPhone 14 Pro',desc:'256GB • Dynamic Island',price:985000,old:1090000,best:false,cond:'UK Used',img:'https://images.unsplash.com/photo-1591337676887-a217a6970a8a?w=600',stock:4,sales:52},
-{id:4,cat:'ios',name:'iPhone 13 128GB',desc:'128GB • Very Clean • Battery 90%+',price:620000,old:700000,best:true,cond:'UK Used',img:'https://images.unsplash.com/photo-1607936854279-55e8a4c64888?w=600',stock:5,sales:112},
-{id:5,cat:'android',name:'【entity-Samsung¦canonical_name=Samsung】 Galaxy S24',desc:'8GB RAM • 256GB • 5G',price:985000,old:1150000,best:true,cond:'New',img:'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600',stock:5,sales:76},
-{id:6,cat:'android',name:' Samsung S22 256GB',desc:'256GB • AMOLED • 5G',price:420000,old:480000,best:false,cond:'UK Used',img:'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600',stock:4,sales:28},
-{id:7,cat:'android',name:'【entity-Tecno¦canonical_name=Tecno】 Camon 30',desc:'12GB RAM • 256GB • 70W Fast Charge',price:342000,old:389000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600',stock:8,sales:44},
-{id:8,cat:'android',name:'Infinix Note 40 Pro',desc:'12GB RAM • 256GB • AMOLED',price:398000,old:435000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600',stock:7,sales:39},
-{id:9,cat:'android',name:'Google 【entity-Pixel¦canonical_name=Google Pixel】 8',desc:'8GB RAM • 128GB • Best Camera',price:720000,old:810000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=600',stock:3,sales:21},
-{id:10,cat:'laptop',name:'【entity-HP¦canonical_name=HP】 Pavilion 15',desc:'Core i5 • 16GB • 512GB SSD',price:785000,old:890000,best:true,cond:'New',img:'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600',stock:4,sales:58},
-{id:11,cat:'laptop',name:'MacBook Air M2',desc:'8GB • 256GB SSD • 13.6 inch',price:1150000,old:1280000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600',stock:2,sales:33},
-{id:12,cat:'laptop',name:'【entity-Lenovo¦canonical_name=Lenovo】 IdeaPad Slim 3',desc:'Core i3 • 8GB • 512GB SSD',price:520000,old:590000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600',stock:6,sales:27},
-{id:13,cat:'laptop',name:'【entity-Dell¦canonical_name=Dell】 XPS 13',desc:'Core i7 • 16GB • 1TB SSD',price:1450000,old:1600000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=600',stock:2,sales:14},
-{id:14,cat:'laptop',name:'【entity-HP¦canonical_name=HP】 ProBook 14',desc:'Core i5 • 8GB • 256GB SSD',price:450000,old:520000,best:false,cond:'UK Used',img:'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600',stock:3,sales:19},
-{id:15,cat:'pc',name:'【entity-HP¦canonical_name=HP】 ProDesk Desktop PC',desc:'Core i5 • 8GB • 500GB • + Monitor',price:420000,old:480000,best:false,cond:'UK Used',img:'https://images.unsplash.com/photo-1587831990711-23ca6441447b?w=600',stock:3,sales:12},
-{id:16,cat:'pc',name:'Gaming PC - RTX 3060',desc:'Ryzen 5 • 16GB • 512GB SSD • RTX',price:1150000,old:1350000,best:true,cond:'New',img:'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=600',stock:2,sales:18},
-{id:17,cat:'accessory',name:' 【entity-Logitech¦canonical_name=Logitech】 Wireless Mouse',desc:'Silent Click • 2.4GHz',price:18500,old:25000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=600',stock:20,sales:140},
-{id:18,cat:'accessory',name:'RGB Mechanical Keyboard',desc:'Backlit • USB • Gaming',price:45000,old:58000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600',stock:15,sales:86},
-{id:19,cat:'accessory',name:' 【entity-HP¦canonical_name=HP】 Wireless Keyboard + Mouse',desc:'Slim • Wireless',price:32000,old:42000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?w=600',stock:18,sales:64},
-{id:20,cat:'accessory',name:' 【entity-Apple¦canonical_name=Apple】 Magic Mouse 2',desc:'Original • Rechargeable',price:98000,old:115000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=600',stock:6,sales:29},
-{id:21,cat:'accessory',name:'Oraimo FreePods Pro',desc:'ANC • Bluetooth 5.3 • 36H',price:28000,old:35000,best:true,cond:'New',img:'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600',stock:25,sales:190},
-{id:22,cat:'accessory',name:' 【entity-Anker¦canonical_name=Anker】 20000mAh Power Bank',desc:'Fast Charge • Type-C',price:35000,old:45000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=600',stock:22,sales:155}
+{id:1,cat:'ios',name:'iPhone 15',desc:'128GB • Super Retina • USB-C',price:1150000,old:1290000,best:true,cond:'New',img:'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600',stock:6,sales:98,cost:1000000},
+{id:2,cat:'ios',name:'iPhone 16 Pro Max',desc:'256GB • Titanium • A18 Pro',price:1980000,old:2150000,best:true,cond:'New',img:'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=600',stock:3,sales:64,cost:1750000},
+{id:3,cat:'ios',name:'iPhone 14 Pro',desc:'256GB • Dynamic Island',price:985000,old:1090000,best:false,cond:'UK Used',img:'https://images.unsplash.com/photo-1591337676887-a217a6970a8a?w=600',stock:4,sales:52,cost:850000},
+{id:4,cat:'ios',name:'iPhone 13 128GB',desc:'128GB • Very Clean • Battery 90%+',price:620000,old:700000,best:true,cond:'UK Used',img:'https://images.unsplash.com/photo-1607936854279-55e8a4c64888?w=600',stock:5,sales:112,cost:520000},
+{id:5,cat:'android',name:' Samsung Galaxy S24',desc:'8GB RAM • 256GB • 5G',price:985000,old:1150000,best:true,cond:'New',img:'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600',stock:5,sales:76,cost:850000},
+{id:6,cat:'android',name:' Samsung S22 256GB',desc:'256GB • AMOLED • 5G',price:420000,old:480000,best:false,cond:'UK Used',img:'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600',stock:4,sales:28,cost:340000},
+{id:7,cat:'android',name:' Tecno Camon 30',desc:'12GB RAM • 256GB • 70W Fast Charge',price:342000,old:389000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600',stock:8,sales:44,cost:280000},
+{id:8,cat:'android',name:'Infinix Note 40 Pro',desc:'12GB RAM • 256GB • AMOLED',price:398000,old:435000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600',stock:7,sales:39,cost:320000},
+{id:9,cat:'android',name:'Google Pixel 8',desc:'8GB RAM • 128GB • Best Camera',price:720000,old:810000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=600',stock:3,sales:21,cost:600000},
+{id:10,cat:'laptop',name:' HP Pavilion 15',desc:'Core i5 • 16GB • 512GB SSD',price:785000,old:890000,best:true,cond:'New',img:'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600',stock:4,sales:58,cost:650000},
+{id:11,cat:'laptop',name:'MacBook Air M2',desc:'8GB • 256GB SSD • 13.6 inch',price:1150000,old:1280000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600',stock:2,sales:33,cost:980000},
+{id:12,cat:'laptop',name:' Lenovo IdeaPad Slim 3',desc:'Core i3 • 8GB • 512GB SSD',price:520000,old:590000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600',stock:6,sales:27,cost:430000},
+{id:13,cat:'laptop',name:' Dell XPS 13',desc:'Core i7 • 16GB • 1TB SSD',price:1450000,old:1600000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=600',stock:2,sales:14,cost:1250000},
+{id:14,cat:'laptop',name:' HP ProBook 14',desc:'Core i5 • 8GB • 256GB SSD',price:450000,old:520000,best:false,cond:'UK Used',img:'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600',stock:3,sales:19,cost:360000},
+{id:15,cat:'pc',name:' HP ProDesk Desktop PC',desc:'Core i5 • 8GB • 500GB • + Monitor',price:420000,old:480000,best:false,cond:'UK Used',img:'https://images.unsplash.com/photo-1587831990711-23ca6441447b?w=600',stock:3,sales:12,cost:330000},
+{id:16,cat:'pc',name:'Gaming PC - RTX 3060',desc:'Ryzen 5 • 16GB • 512GB SSD • RTX',price:1150000,old:1350000,best:true,cond:'New',img:'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=600',stock:2,sales:18,cost:950000},
+{id:17,cat:'accessory',name:' Logitech Wireless Mouse',desc:'Silent Click • 2.4GHz',price:18500,old:25000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=600',stock:20,sales:140,cost:12000},
+{id:18,cat:'accessory',name:'RGB Mechanical Keyboard',desc:'Backlit • USB • Gaming',price:45000,old:58000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600',stock:15,sales:86,cost:30000},
+{id:19,cat:'accessory',name:' HP Wireless Keyboard + Mouse',desc:'Slim • Wireless',price:32000,old:42000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?w=600',stock:18,sales:64,cost:21000},
+{id:20,cat:'accessory',name:' Apple Magic Mouse 2',desc:'Original • Rechargeable',price:98000,old:115000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=600',stock:6,sales:29,cost:75000},
+{id:21,cat:'accessory',name:'Oraimo FreePods Pro',desc:'ANC • Bluetooth 5.3 • 36H',price:28000,old:35000,best:true,cond:'New',img:'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600',stock:25,sales:190,cost:18000},
+{id:22,cat:'accessory',name:' Anker 20000mAh Power Bank',desc:'Fast Charge • Type-C',price:35000,old:45000,best:false,cond:'New',img:'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=600',stock:22,sales:155,cost:23000}
 ];
-let products = JSON.parse(localStorage.getItem('th_products')) || defaultProducts;
-if(products.length < 10) products = defaultProducts;
+let allProducts = JSON.parse(localStorage.getItem('th_products')) || defaultProducts;
+if(allProducts.length < 10) allProducts = defaultProducts;
+let products = allProducts.filter(function(p){return !p.hidden});
 let cart = JSON.parse(localStorage.getItem('th_cart')) || [];
 let wish = JSON.parse(localStorage.getItem('th_wish')) || [];
 let coins = parseInt(localStorage.getItem('th_coins') || '0');
@@ -118,14 +140,13 @@ function render(){
     return (curCat==='all'||p.cat===curCat) && (!c||p.cond===c) && okPrice && p.name.toLowerCase().includes(q);
   });
   let html = '';
-  for(let i=0;i<list.length;i++){let p=list[i];html += '<div class="card">'+(p.best?'<span class="hot">BEST</span>':'')+'<button class="wishBtn" onclick="toggleWish('+p.id+')">'+(wish.includes(p.id)?'❤️':'🤍')+'</button><img src="'+p.img+'" onerror="this.src=\'https://placehold.co/600x400/0f172a/ffffff?text='+encodeURIComponent(p.name)+'\'" onclick="viewProduct('+p.id+')"><div class="card-body"><span class="badge">'+p.cond+' • '+(p.stock<=2?'Only '+p.stock+' left':'In Stock')+'</span><h3 style="margin:8px 0 2px;font-size:15px">'+p.name+'</h3><p style="font-size:12px;color:#64748b;margin:0">'+p.desc+'</p><div style="font-size:12px;color:#f59e0b">⭐ 5 • Sold '+p.sales+'</div><div class="price">₦'+p.price.toLocaleString()+'<span class="old">₦'+p.old.toLocaleString()+'</span></div><button class="add" onclick="addCart('+p.id+')">Add to Cart</button><button class="wa" onclick="buyWhatsApp('+p.id+')">Order on WhatsApp</button></div></div>';}
+  for(let i=0;i<list.length;i++){let p=list[i];html += '<div class="card">'+(p.best?'<span class="hot">BEST</span>':'')+'<button class="wishBtn" onclick="toggleWish('+p.id+')">'+(wish.includes(p.id)?'❤️':'🤍')+'</button>'+(p.video?'<video src="'+p.video+'" muted onclick="viewProduct('+p.id+')" style="width:100%;height:165px;object-fit:cover;background:#000"></video>':'<img src="'+p.img+'" onerror="this.src=\'https://placehold.co/600x400/0f172a/ffffff?text='+encodeURIComponent(p.name)+'\'" onclick="viewProduct('+p.id+')">')+'<div class="card-body"><span class="badge">'+p.cond+' • '+(p.stock<=2?'Only '+p.stock+' left':'In Stock')+'</span><h3 style="margin:8px 0 2px;font-size:15px">'+p.name+'</h3><p style="font-size:12px;color:#64748b;margin:0">'+p.desc+'</p><div style="font-size:12px;color:#f59e0b">⭐ 5 • Sold '+p.sales+'</div><div class="price">₦'+p.price.toLocaleString()+'<span class="old">₦'+p.old.toLocaleString()+'</span></div><button class="add" onclick="addCart('+p.id+')">Add to Cart</button><button class="wa" onclick="buyWhatsApp('+p.id+')">Order on WhatsApp</button></div></div>';}
   document.getElementById('productGrid').innerHTML = html || '<p style="padding:20px">No product found</p>';
   document.getElementById('cartCount').innerText = cart.length;
   document.getElementById('coinBadge').innerText = 'Coins ' + coins;
   let lvl = coins>2000?'Gold - Free Delivery':coins>500?'Silver':'Bronze';
   document.getElementById('loyaltyInfo').innerText = 'Level: ' + lvl + ' • Coins: ' + coins;
-  renderReviews();
-  renderAlsoBought();
+  renderReviews(); renderAlsoBought(); applyBanner();
 }
 function renderAlsoBought(){
   if(!recently.length) return;
@@ -138,18 +159,18 @@ function renderAlsoBought(){
   document.getElementById('alsoBoughtBox').innerHTML=h;
 }
 function viewProduct(id){
-  let p=products.find(function(x){return x.id===id});
+  let p=allProducts.find(function(x){return x.id===id});
   recently = [id].concat(recently.filter(function(x){return x!==id})).slice(0,5);
   localStorage.setItem('th_recent',JSON.stringify(recently));
   document.getElementById('recentlyViewed').innerHTML='Recently: '+p.name;
-  document.getElementById('modalContent').innerHTML='<button onclick="closeModal()" style="float:right;background:#eee;border:0;padding:8px 12px;border-radius:10px">X</button><img src="'+p.img+'" style="width:100%;border-radius:14px;height:260px;object-fit:cover"><h2>'+p.name+'</h2><p>'+p.desc+'</p><p>⭐ 5 Stars • Sold '+p.sales+' • '+p.cond+' • '+(p.stock<=2?'Only '+p.stock+' left':'In Stock')+'</p><p><b>Warranty:</b> 12 Months • <b>Return:</b> 7 Days • <b>Delivery:</b> Same Day Lagos</p><div class="price" style="font-size:24px">₦'+p.price.toLocaleString()+' <span class="old">₦'+p.old.toLocaleString()+'</span></div><button class="payBtn" onclick="addCart('+p.id+');closeModal()">Add to Cart</button><button class="ghost" onclick="buyWhatsApp('+p.id+')">Order on WhatsApp</button>';
+  document.getElementById('modalContent').innerHTML='<button onclick="closeModal()" style="float:right;background:#eee;border:0;padding:8px 12px;border-radius:10px">X</button>'+(p.video?'<video src="'+p.video+'" controls style="width:100%;border-radius:14px;max-height:300px"></video>':'<img src="'+p.img+'" style="width:100%;border-radius:14px;height:260px;object-fit:cover">')+'<h2>'+p.name+'</h2><p>'+p.desc+'</p><p>⭐ 5 Stars • Sold '+p.sales+' • '+p.cond+' • '+(p.stock<=2?'Only '+p.stock+' left':'In Stock')+'</p><p><b>Warranty:</b> 12 Months • <b>Return:</b> 7 Days • <b>Delivery:</b> Same Day Lagos</p><div class="price" style="font-size:24px">₦'+p.price.toLocaleString()+' <span class="old">₦'+p.old.toLocaleString()+'</span></div><button class="payBtn" onclick="addCart('+p.id+');closeModal()">Add to Cart</button><button class="ghost" onclick="buyWhatsApp('+p.id+')">Order on WhatsApp</button>';
   document.getElementById('productModal').classList.add('open');
   render();
 }
 function closeModal(){document.getElementById('productModal').classList.remove('open');}
-function addCart(id){let p=products.find(function(x){return x.id===id});cart.push(p);localStorage.setItem('th_cart',JSON.stringify(cart));render();alert('Added to cart');}
+function addCart(id){let p=allProducts.find(function(x){return x.id===id});cart.push(p);localStorage.setItem('th_cart',JSON.stringify(cart));render();alert('Added to cart');}
 function toggleWish(id){if(wish.includes(id)){wish=wish.filter(function(x){return x!==id})}else{wish.push(id)}localStorage.setItem('th_wish',JSON.stringify(wish));render();renderWish();}
-function renderWish(){let h='';for(let i=0;i<wish.length;i++){let p=products.find(function(x){return x.id===wish[i]});if(p){h+='<div class="card"><img src="'+p.img+'"><div class="card-body"><h3>'+p.name+'</h3><div class="price">₦'+p.price.toLocaleString()+'</div><button class="add" onclick="addCart('+p.id+')">Add to Cart</button></div></div>';}}document.getElementById('wishBox').innerHTML=h||'<p style="padding:16px">No wishlist yet</p>';}
+function renderWish(){let h='';for(let i=0;i<wish.length;i++){let p=allProducts.find(function(x){return x.id===wish[i]});if(p){h+='<div class="card"><img src="'+p.img+'"><div class="card-body"><h3>'+p.name+'</h3><div class="price">₦'+p.price.toLocaleString()+'</div><button class="add" onclick="addCart('+p.id+')">Add to Cart</button></div></div>';}}document.getElementById('wishBox').innerHTML=h||'<p style="padding:16px">No wishlist yet</p>';}
 function renderCart(){
   let total=0;for(let i=0;i<cart.length;i++){total+=cart[i].price}
   let bundle=cart.length>=2?15000:0;
@@ -160,8 +181,14 @@ function renderCart(){
   document.getElementById('cartBox').innerHTML=h;
 }
 function removeCart(i){cart.splice(i,1);localStorage.setItem('th_cart',JSON.stringify(cart));renderCart();render();}
-function buyWhatsApp(id){let p=products.find(function(x){return x.id===id});window.open('https://wa.me/2348126110125?text='+encodeURIComponent('Hi TechHub, I want '+p.name+' ₦'+p.price.toLocaleString()),'_blank');}
-function applyPromo(){let code=document.getElementById('promoCode').value.trim().toUpperCase();if(code==='TECH10'){promoDiscount=0.10;document.getElementById('promoMsg').innerText='✅ 10% OFF Applied!';}else if(code==='TECH5'){promoDiscount=0.05;document.getElementById('promoMsg').innerText='✅ 5% OFF Applied!';}else{promoDiscount=0;document.getElementById('promoMsg').innerText='❌ Invalid code';}renderCart();}
+function buyWhatsApp(id){
+  let p=allProducts.find(function(x){return x.id===id});
+  let waList=JSON.parse(localStorage.getItem('th_whatsapp_orders')||'[]');
+  waList.unshift({id:'WA-'+Date.now(),product:p.name,price:p.price,date:new Date().toLocaleString(),status:'New'});
+  localStorage.setItem('th_whatsapp_orders',JSON.stringify(waList));
+  window.open('https://wa.me/2348126110125?text='+encodeURIComponent('Hi TechHub, I want '+p.name+' ₦'+p.price.toLocaleString()),'_blank');
+}
+function applyPromo(){let code=document.getElementById('promoCode').value.trim().toUpperCase();let found=getCoupons().find(function(c){return c.code===code});if(found){promoDiscount=found.discount/100;document.getElementById('promoMsg').innerText='✅ '+found.discount+'% OFF Applied!';}else{promoDiscount=0;document.getElementById('promoMsg').innerText='❌ Invalid code';}renderCart();}
 function calcInstall(){let price=parseInt(document.getElementById('installPrice').value||'0');let w=parseInt(document.getElementById('installWeeks').value);if(!price) return alert('Enter price');document.getElementById('installResult').innerText='Pay ₦'+Math.ceil(price/w).toLocaleString()+' weekly x '+w+' weeks = ₦'+price.toLocaleString();}
 function checkout(){
   if(!cart.length) return alert('Cart empty');
@@ -173,10 +200,15 @@ function checkout(){
   let finalTotal = Math.round((total - bundle) * (1-promoDiscount));
   let oid='TH-'+Math.floor(1000+Math.random()*9000);
   function saveOrder(paymentRef){
-    for(let i=0;i<cart.length;i++){let prod=products.find(function(x){return x.id===cart[i].id}); if(prod){prod.stock=Math.max(0,prod.stock-1); prod.sales=(prod.sales||0)+1;}}
-    localStorage.setItem('th_products',JSON.stringify(products));
-    orders.push({id:oid,total:finalTotal,method:method,status:'Confirmed',items:cart.length,date:new Date().toLocaleDateString(),name:name,ref:paymentRef||''});
+    let profit=0;
+    for(let i=0;i<cart.length;i++){let prod=allProducts.find(function(x){return x.id===cart[i].id}); if(prod){prod.stock=Math.max(0,prod.stock-1); prod.sales=(prod.sales||0)+1; profit+= (prod.price - (prod.cost||0));}}
+    localStorage.setItem('th_products',JSON.stringify(allProducts));
+    let costTotal=0; for(let i=0;i<cart.length;i++){let pr=allProducts.find(function(x){return x.id===cart[i].id}); costTotal+=(pr?pr.cost||0:0);}
+    orders.push({id:oid,total:finalTotal,method:method,status:'Confirmed',items:cart.length,date:new Date().toLocaleDateString(),name:name,email:email,ref:paymentRef||'',profit:profit,cost:costTotal});
     localStorage.setItem('th_orders',JSON.stringify(orders));
+    saveCustomer(email,name);
+    let custList=JSON.parse(localStorage.getItem('th_customers')||'[]'); let ci=custList.findIndex(function(x){return x.email===email}); if(ci>=0){custList[ci].orders=(custList[ci].orders||0)+1; localStorage.setItem('th_customers',JSON.stringify(custList));}
+    if(method.includes('WhatsApp')){let waList=JSON.parse(localStorage.getItem('th_whatsapp_orders')||'[]'); waList.unshift({id:oid,product:cart.map(function(x){return x.name}).join(', '),price:finalTotal,date:new Date().toLocaleString(),status:'New',name:name}); localStorage.setItem('th_whatsapp_orders',JSON.stringify(waList));}
     coins+=100;localStorage.setItem('th_coins',coins);
     trackAnalytics('paid');
     cart=[];localStorage.setItem('th_cart',JSON.stringify(cart));
@@ -194,32 +226,47 @@ function checkout(){
   }
 }
 function trackOrder(){let id=document.getElementById('trackId').value.trim();let o=orders.find(function(x){return x.id===id});if(!o){document.getElementById('trackResult').innerText='Order not found.';return;}document.getElementById('trackResult').innerText=o.id+' - '+o.status+' • ₦'+o.total.toLocaleString()+' • '+o.method;let steps=['Confirmed','Packed','On Delivery','Delivered'];let idx=steps.indexOf(o.status);if(idx<0) idx=0;let bar='';for(let i=0;i<steps.length;i++){bar+='<span style="padding:6px 10px;border-radius:999px;background:'+(i<=idx?'#16a34a;color:#fff':'#e2e8f0')+';font-size:12px;font-weight:700;margin-right:4px">'+steps[i]+'</span>';}document.getElementById('trackBar').innerHTML=bar;}
-function calcTrade(){let prices={'iPhone 12 - Good':180000,'iPhone 13 - Good':260000,'【entity-Samsung¦canonical_name=Samsung】 S21 - Good':150000,'iPhone 11 - Fair':90000};document.getElementById('tradeResult').innerText='We will pay you: ₦'+prices[document.getElementById('tradePhone').value].toLocaleString();}
+function calcTrade(){let prices={'iPhone 12 - Good':180000,'iPhone 13 - Good':260000,' Samsung S21 - Good':150000,'iPhone 11 - Fair':90000};document.getElementById('tradeResult').innerText='We will pay you: ₦'+prices[document.getElementById('tradePhone').value].toLocaleString();}
 function dailyCheckin(){if(localStorage.getItem('th_checkin')===new Date().toDateString())return alert('Already claimed today');coins+=50;localStorage.setItem('th_coins',coins);localStorage.setItem('th_checkin',new Date().toDateString());render();alert('+50 Coins!');}
 function renderReviews(){let h='';for(let i=0;i<reviews.length;i++){h+='<p><b>'+reviews[i].name+'</b><br>'+reviews[i].text+'</p>';}document.getElementById('reviewList').innerHTML=h;}
 function addReview(){let n=document.getElementById('revName').value||'Customer';let t=document.getElementById('revText').value;if(!t) return alert('Write review');reviews.unshift({name:n,text:t});localStorage.setItem('th_reviews',JSON.stringify(reviews));renderReviews();alert('Thanks for review!');}
-async function realSocialLogin(provider){
-  if(provider==='guest'){localStorage.setItem('techhub_user',JSON.stringify({name:'Guest',email:'guest@techhub.com'}));document.getElementById('accountInfo').innerText='Logged in as Guest';showPage('home');return;}
-  let res = await supabaseClient.auth.signInWithOAuth({provider:provider,options:{redirectTo:window.location.href}});
-  if(res.error) alert(res.error.message);
-}
-async function doEmailLogin(){
-  let email=document.getElementById('loginEmail').value;
-  let pass=document.getElementById('loginPass').value;
-  let name=document.getElementById('loginName').value;
-  let birthday=document.getElementById('birthday').value;
-  if(!email||!pass) return alert('Enter Email + Password');
+async function gateLogin(){
+  let email=document.getElementById('gateEmail').value.trim();
+  let pass=document.getElementById('gatePass').value;
+  let name=document.getElementById('gateName').value;
+  let birthday=document.getElementById('gateBirthday').value;
+  if(!email||!pass){document.getElementById('gateMsg').innerText='Enter Email + Password';return;}
   let loginRes = await supabaseClient.auth.signInWithPassword({email:email,password:pass});
   if(loginRes.error){
     let signRes = await supabaseClient.auth.signUp({email:email,password:pass,options:{data:{full_name:name,birthday:birthday}}});
-    if(signRes.error){alert(signRes.error.message);return;}
-    alert('Account created! Check email to confirm.');
+    if(signRes.error){document.getElementById('gateMsg').innerText=signRes.error.message;return;}
+    document.getElementById('gateMsg').innerText='Account created! Check email to confirm, then login again.';
+    saveCustomer(email,name);
     return;
   }
-  alert('Welcome back!');checkUser();
+  saveCustomer(email,name);
+  document.getElementById('loginGate').style.display='none';
+  checkUser();
 }
-async function realLogout(){await supabaseClient.auth.signOut();localStorage.removeItem('techhub_user');document.getElementById('accountInfo').innerText='Not logged in yet.';}
-async function checkUser(){let r = await supabaseClient.auth.getUser();if(r.data && r.data.user){let n=r.data.user.user_metadata.full_name||r.data.user.email;document.getElementById('accountInfo').innerText='Logged in as: '+n+' ('+r.data.user.email+')';document.getElementById('referralBox').innerText='Your Referral Link: ?ref='+r.data.user.id.slice(0,6)+' — Invite friend = 500 Coins';}}
+async function realSocialLogin(provider){
+  let res = await supabaseClient.auth.signInWithOAuth({provider:provider,options:{redirectTo:window.location.href}});
+  if(res.error) alert(res.error.message);
+}
+async function realLogout(){await supabaseClient.auth.signOut();localStorage.removeItem('techhub_user');document.getElementById('loginGate').style.display='flex';document.getElementById('accountInfo').innerText='Not logged in yet.';}
+async function checkUser(){
+  let r = await supabaseClient.auth.getUser();
+  if(r.data && r.data.user){
+    document.getElementById('loginGate').style.display='none';
+    let n=r.data.user.user_metadata.full_name||r.data.user.email;
+    document.getElementById('accountInfo').innerText='Logged in as: '+n+' ('+r.data.user.email+')';
+    document.getElementById('referralBox').innerText='Your Referral Link: ?ref='+r.data.user.id.slice(0,6)+' — Invite friend = 500 Coins';
+    saveCustomer(r.data.user.email,n);
+    document.getElementById('oEmail').value=r.data.user.email;
+    document.getElementById('oName').value=n;
+  } else {
+    document.getElementById('loginGate').style.display='flex';
+  }
+}
 let flashEnd = Date.now() + 2*60*60*1000;
 setInterval(function(){let diff = flashEnd - Date.now(); if(diff<0) diff=0; let h=Math.floor(diff/3600000); let m=Math.floor(diff%3600000/60000); let s=Math.floor(diff%60000/1000); document.getElementById('flashTimer').innerText = String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');},1000);
 checkUser();render();renderWish();
