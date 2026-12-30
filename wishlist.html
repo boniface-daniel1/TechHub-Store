@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wishlist - TechHub Store</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://js.paystack.co/v1/inline.js"></script>
+</head><body>
+<div class="topbar">Your Wishlist • TechHub • Save For Later</div>
+<header><div class="headerRow"><a href="index.html" class="logo">Tech<span>Hub</span><small>LAGOS • NIGERIA</small></a><div style="display:flex;gap:8px;align-items:center"><div class="coin" id="coinBadge">Coins 0</div><a href="wishlist.html" class="iconBtn">❤️</a><a href="cart.html" class="iconBtn">🛒 (<span id="cartCount">0</span>)</a></div></div></header>
+
+<div class="wrap">
+<div style="margin-top:14px"><h1 class="sectionTitle">My Wishlist</h1><p class="sectionSub" id="wishSub">0 saved items</p><div class="underline"></div></div>
+
+<div id="wishGrid" class="grid"></div>
+<div id="emptyWish" style="display:none;text-align:center;padding:30px;background:#fff;border-radius:20px;margin-top:12px"><p style="font-size:40px">❤️</p><h3>No wishlist yet</h3><p style="color:#6b7280;font-size:13px">Tap ❤️ on any product to save it here.</p><a href="shop.html" class="btn btnGrad" style="display:inline-block;margin-top:12px">Browse Shop →</a></div>
+</div>
+
+<footer><div style="font-size:22px;font-weight:900">Tech<span style="color:#a5b4fc">Hub</span></div><p style="color:#cbd5e1;margin:8px 0">Original Phones, Laptops & Accessories in Lagos.</p><div style="margin-top:12px;display:flex;gap:14px;flex-wrap:wrap"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="cart.html">Cart</a><a href="account.html">Account</a></div></footer>
+<nav class="nav"><a href="index.html"><span>🏠</span>Home</a><a href="shop.html"><span>🛍️</span>Shop</a><a href="flash-sale.html"><span>🔥</span>Flash</a><a href="cart.html"><span>🛒</span>Cart (<span id="cartCount2">0</span>)</a><a href="account.html"><span>👤</span>Account</a></nav>
+<a class="waFloat" href="https://wa.me/2348126110125?text=Hi%20TechHub" target="_blank">💬</a>
+
+<script src="app.js"></script>
+<script>
+function renderWish(){
+let w=getWish();
+let all=getProducts();
+let list=w.map(function(id){return all.find(function(p){return p.id===id})}).filter(Boolean);
+document.getElementById('wishSub').innerText=list.length+' saved items';
+document.getElementById('wishGrid').innerHTML=list.map(function(p){
+return '<div class="card"><img src="'+p.img+'" onclick="openProduct('+p.id+')"><div class="cardBody"><span class="badge">'+p.cond+'</span><h3 style="margin:8px 0 2px;font-size:15px">'+p.name+'</h3><div class="price">'+formatN(p.price)+' <span class="old">'+formatN(p.old)+'</span></div><button class="addBtn" onclick="addCart('+p.id+')">Add to Cart</button><button class="waBtn" onclick="toggleWish('+p.id+')">Remove ❤️</button></div></div>';
+}).join('');
+document.getElementById('emptyWish').style.display=list.length?'none':'block';
+updateCartCount();
+}
+document.addEventListener('DOMContentLoaded',renderWish);
+</script></body></html>
