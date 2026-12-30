@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bulk Order - TechHub Store</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://js.paystack.co/v1/inline.js"></script>
+</head><body>
+<div class="topbar">Bulk Order • Special Discount For 5+ Items • TechHub</div>
+<header><div class="headerRow"><a href="index.html" class="logo">Tech<span>Hub</span><small>LAGOS • NIGERIA</small></a><div style="display:flex;gap:8px;align-items:center"><div class="coin" id="coinBadge">Coins 0</div><a href="cart.html" class="iconBtn">🛒 (<span id="cartCount">0</span>)</a></div></div></header>
+
+<div class="wrap">
+<div style="margin-top:14px"><h1 class="sectionTitle">Bulk Order — Request Quote</h1><p class="sectionSub">For Business, School, Church, Office. Get special wholesale price.</p><div class="underline"></div></div>
+
+<div class="box">
+<p style="font-size:13px;color:#6b7280">Fill this form. We will reply on WhatsApp within 30 minutes with your best price.</p>
+<input id="bulkName" placeholder="Your Name / Company Name">
+<input id="bulkPhone" placeholder="Phone Number">
+<input id="bulkEmail" placeholder="Email">
+<input id="bulkQty" type="number" placeholder="Quantity e.g 10">
+<textarea id="bulkItems" placeholder="What do you want? e.g 10x iPhone 13, 5x HP Laptop"></textarea>
+<textarea id="bulkNote" placeholder="Any special request?"></textarea>
+<button class="btn btnGrad btnFull" onclick="submitBulk()">Send Bulk Request →</button>
+<p id="bulkMsg" style="font-size:13px;font-weight:700;margin-top:10px"></p>
+</div>
+
+<div class="box"><h3>Why Bulk With TechHub?</h3><p style="font-size:13px;color:#6b7280;line-height:1.7;margin-top:8px">✅ Wholesale price — save up to 15%<br>✅ Free delivery for bulk in Lagos<br>✅ Invoice + Receipt for your company<br>✅ Pay on Delivery or Transfer</p></div>
+</div>
+
+<footer><div style="font-size:22px;font-weight:900">Tech<span style="color:#a5b4fc">Hub</span></div><p style="color:#cbd5e1;margin:8px 0">Original Phones, Laptops & Accessories in Lagos.</p><div style="margin-top:12px;display:flex;gap:14px;flex-wrap:wrap"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="cart.html">Cart</a><a href="account.html">Account</a></div></footer>
+<nav class="nav"><a href="index.html"><span>🏠</span>Home</a><a href="shop.html"><span>🛍️</span>Shop</a><a href="flash-sale.html"><span>🔥</span>Flash</a><a href="cart.html"><span>🛒</span>Cart (<span id="cartCount2">0</span>)</a><a href="account.html"><span>👤</span>Account</a></nav>
+<a class="waFloat" href="https://wa.me/2348126110125?text=Hi%20TechHub" target="_blank">💬</a>
+
+<script src="app.js"></script>
+<script>
+function submitBulk(){
+let name=document.getElementById('bulkName').value;
+let phone=document.getElementById('bulkPhone').value;
+let items=document.getElementById('bulkItems').value;
+if(!name||!phone||!items){alert('Please fill Name, Phone and Items');return;}
+let list=JSON.parse(localStorage.getItem('th_bulk_orders')||'[]');
+let req={id:'BULK-'+Date.now(),name:name,phone:phone,email:document.getElementById('bulkEmail').value,qty:document.getElementById('bulkQty').value,items:items,note:document.getElementById('bulkNote').value,date:new Date().toLocaleString(),status:'New'};
+list.unshift(req);localStorage.setItem('th_bulk_orders',JSON.stringify(list));
+document.getElementById('bulkMsg').innerText='Request Sent! We will reply on WhatsApp soon. Your ID: '+req.id;
+window.open('https://wa.me/2348126110125?text='+encodeURIComponent('Bulk Order '+req.id+' — '+name+' — Qty: '+req.qty+' — '+items),'_blank');
+}
+document.addEventListener('DOMContentLoaded',function(){updateCartCount();});
+</script></body></html>
