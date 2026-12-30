@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Account - TechHub Store</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://js.paystack.co/v1/inline.js"></script>
+</head><body>
+<div class="topbar">My Account • TechHub</div>
+<header><div class="headerRow"><a href="index.html" class="logo">Tech<span>Hub</span><small>LAGOS • NIGERIA</small></a><div style="display:flex;gap:8px;align-items:center"><div class="coin" id="coinBadge">Coins 0</div><a href="cart.html" class="iconBtn">🛒 (<span id="cartCount">0</span>)</a></div></div></header>
+
+<div class="wrap">
+<div style="margin-top:14px"><h1 class="sectionTitle">My Account</h1><p class="sectionSub" id="accountInfo">Not logged in yet.</p><div class="underline"></div></div>
+
+<div class="box"><h3>🎁 Wallet — Coins = Discount</h3><p style="font-size:13px;color:#6b7280">1 Coin = ₦10 Discount. Use coins at checkout.</p><p id="walletBalance" style="font-weight:900;font-size:18px;margin-top:8px">0 Coins</p><button class="btn btnGhost btnFull" onclick="dailyCheckinHere()">Claim 50 Coins Today</button></div>
+
+<div class="box"><h3>👥 Refer & Earn — 25 Coins Each</h3><p style="font-size:13px;color:#6b7280">Share your link. When your friend buys, you both get 25 Coins.</p><p id="referralBox" style="font-size:13px;font-weight:700;margin:8px 0"></p><button class="btn btnGrad btnFull" onclick="shareReferralHere()">Share My Referral Link</button></div>
+
+<div class="box"><h3>📦 My Orders</h3><div id="myOrders"></div></div>
+
+<div class="box"><h3>📍 Order Tracking</h3><input id="trackId" placeholder="Order ID e.g TH-1234"><button class="btn btnGhost btnFull" onclick="trackHere()">Track Order</button><p id="trackResult"></p><div id="trackBar"></div></div>
+
+<div class="box"><h3>Quick Links</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px"><a href="wishlist.html" class="btn btnGhost">❤️ Wishlist</a><a href="recently.html" class="btn btnGhost">🕒 Recently Viewed</a><a href="compare.html" class="btn btnGhost">⚖️ Compare</a><a href="bulk.html" class="btn btnGhost">📦 Bulk Order</a></div></div>
+
+<div style="margin-top:14px"><button class="btn btnFull" style="background:#fee2e2;color:#111827" onclick="realLogout()">Logout</button></div>
+</div>
+
+<footer><div style="font-size:22px;font-weight:900">Tech<span style="color:#a5b4fc">Hub</span></div><p style="color:#cbd5e1;margin:8px 0">Original Phones, Laptops & Accessories in Lagos.</p><div style="margin-top:12px;display:flex;gap:14px;flex-wrap:wrap"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="cart.html">Cart</a><a href="account.html">Account</a></div></footer>
+<nav class="nav"><a href="index.html"><span>🏠</span>Home</a><a href="shop.html"><span>🛍️</span>Shop</a><a href="flash-sale.html"><span>🔥</span>Flash</a><a href="cart.html"><span>🛒</span>Cart (<span id="cartCount2">0</span>)</a><a href="account.html" class="active"><span>👤</span>Account</a></nav>
+<a class="waFloat" href="https://wa.me/2348126110125?text=Hi%20TechHub" target="_blank">💬</a>
+
+<script src="app.js"></script>
+<script>
+function dailyCheckinHere(){if(localStorage.getItem('th_checkin')===new Date().toDateString()) return alert('Already claimed today');let c=getCoins()+50;localStorage.setItem('th_coins',c);localStorage.setItem('th_checkin',new Date().toDateString());renderAccount();alert('+50 Coins!');}
+function shareReferralHere(){let code=getMyReferralCode();let link=window.location.origin+window.location.pathname.replace('account.html','index.html')+'?ref='+code;if(navigator.clipboard) navigator.clipboard.writeText(link);window.open('https://wa.me/?text='+encodeURIComponent('Join TechHub Store and get 25 Coins! '+link),'_blank');}
+function trackHere(){let id=document.getElementById('trackId').value.trim();let orders=JSON.parse(localStorage.getItem('th_orders')||'[]');let o=orders.find(function(x){return x.id===id});if(!o){document.getElementById('trackResult').innerText='Order not found.';return;}document.getElementById('trackResult').innerText=o.id+' - '+o.status+' • '+formatN(o.total)+' • '+o.method;let steps=['Confirmed','Packed','On Delivery','Delivered'];let idx=steps.indexOf(o.status);if(idx<0) idx=0;let bar='';for(let i=0;i<steps.length;i++){bar+='<span style="padding:6px 10px;border-radius:999px;background:'+(i<=idx?'#16a34a;color:#fff':'#e2e8f0')+';font-size:12px;font-weight:700;margin-right:4px">'+steps[i]+'</span>';}document.getElementById('trackBar').innerHTML=bar;}
+function renderAccount(){
+let email=localStorage.getItem('th_user_email');
+let name=localStorage.getItem('th_user_name')||'';
+let url=new URLSearchParams(window.location.search);
+let orderId=url.get('order');
+if(!email){
+document.getElementById('accountInfo').innerText='Not logged in yet. Please login to see your orders.';
+document.getElementById('myOrders').innerHTML='<a href="login.html" class="btn btnGrad btnFull">Login / Sign Up →</a>';
+}else{
+document.getElementById('accountInfo').innerText='Logged in as: '+name+' ('+email+')';
+}
+document.getElementById('walletBalance').innerText=getCoins()+' Coins = '+formatN(getCoins()*10)+' Discount Available';
+let rc=getMyReferralCode();
+document.getElementById('referralBox').innerText='Your Link: '+window.location.origin+window.location.pathname.replace('account.html','index.html')+'?ref='+rc;
+let orders=JSON.parse(localStorage.getItem('th_orders')||'[]');
+let my=orders.filter(function(o){return !email || o.email===email});
+if(orderId){let found=orders.find(function(o){return o.id===orderId});if(found) my=[found].concat(my.filter(function(o){return o.id!==orderId}));}
+let h='';
+for(let i=0;i<my.length;i++){let o=my[i];h+='<div style="border:1px solid #eef0ff;border-radius:14px;padding:12px;margin:8px 0"><b>'+o.id+'</b> — '+formatN(o.total)+' — '+o.status+'<br><small>'+o.date+' • '+o.method+' • Items: '+o.items+'</small><br><button class="btn btnGhost" style="padding:8px 14px;margin-top:8px" onclick="document.getElementById(\'trackId\').value=\''+o.id+'\';trackHere()">Track This Order</button></div>';}
+document.getElementById('myOrders').innerHTML=h||'<p style="color:#6b7280;font-size:13px">No orders yet. <a href="shop.html" style="color:#7c3aed;font-weight:800">Shop Now →</a></p>';
+updateCartCount();
+}
+document.addEventListener('DOMContentLoaded',renderAccount);
+</script></body></html>
